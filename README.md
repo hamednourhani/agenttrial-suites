@@ -39,13 +39,17 @@ Run an experiment arm against a Suite Pack (for example, pointing `--suite` at `
 ```bash
 agenttrial run \
   --suite codebase-decay-b2b-retail-py/suite \
-  --experiment exp01-b2b-py \
-  --arm baseline \
+  --experiment-id exp01-b2b-py \
+  --arm unguided \
   --runs-root ./runs \
   --agent direct_api \
+  --base-url https://api.example.com/v1 \
   --model <model> \
-  --api-key-env <ENV_VAR>
+  --api-key-env <ENV_VAR> \
+  --max-iters 10
 ```
+
+Pass the optional treatment guide to a second arm with `--context codebase-decay-b2b-retail-py/treatments/path_a_guide.md`.
 
 ## Conformance & Mutation Tests
 
