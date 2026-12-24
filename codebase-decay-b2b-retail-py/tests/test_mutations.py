@@ -1,4 +1,4 @@
-"""Mutation tests for the b2b-retail-py Suite Pack using agenttrial PythonSubprocessGate."""
+"""Mutation tests for the codebase-decay-b2b-retail-py Suite Pack."""
 
 from __future__ import annotations
 
@@ -9,9 +9,9 @@ from pathlib import Path
 
 from agenttrial.adapters.python_subprocess import PythonSubprocessGate
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-SUITE_DIR = REPO_ROOT / "suites" / "b2b-retail-py"
-REF_PKG = REPO_ROOT / "reference" / "b2b-retail-py" / "b2b_retail"
+SUITE_ROOT = Path(__file__).resolve().parents[1]
+SUITE_DIR = SUITE_ROOT / "suite"
+REF_PKG = SUITE_ROOT / "reference" / "b2b_retail"
 
 # (mutant_id, rel_file, exact_unique_target, replacement)
 MUTANTS: list[tuple[str, str, str, str]] = [

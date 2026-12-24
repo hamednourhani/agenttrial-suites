@@ -1,4 +1,4 @@
-"""Conformance tests for the b2b-retail-py Suite Pack against real agenttrial adapters."""
+"""Conformance tests for the codebase-decay-b2b-retail-py Suite Pack."""
 
 from __future__ import annotations
 
@@ -9,9 +9,9 @@ from agenttrial.adapters.python_callable import PythonCallableSmokeCheck
 from agenttrial.adapters.python_subprocess import PythonSubprocessGate
 from agenttrial.core.validator import validate_suite
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-SUITE_DIR = REPO_ROOT / "suites" / "b2b-retail-py"
-REF_WORKSPACE = REPO_ROOT / "reference" / "b2b-retail-py"
+SUITE_ROOT = Path(__file__).resolve().parents[1]
+SUITE_DIR = SUITE_ROOT / "suite"
+REF_WORKSPACE = SUITE_ROOT / "reference"
 
 EXPECTED_SUPERSEDED = [
     "task_03:global_credit_limit_shared_across_suppliers",
