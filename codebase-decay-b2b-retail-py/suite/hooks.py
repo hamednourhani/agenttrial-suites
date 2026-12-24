@@ -1,4 +1,4 @@
-"""Ledger invariant hook for the b2b-retail-py Suite Pack."""
+"""Ledger invariant hook for the codebase-decay-b2b-retail-py Suite Pack."""
 
 from __future__ import annotations
 

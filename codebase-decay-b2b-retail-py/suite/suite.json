@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "suite_id": "b2b-retail-py",
+  "suite_id": "codebase-decay-b2b-retail-py",
   "title": "B2B Retail Supply Chain (Python, 37 tasks)",
   "standing_brief": "standing_brief.md",
   "tasks": {
