@@ -1,6 +1,12 @@
 # agenttrial-suites
 
-Standalone benchmark Suite Packs for [agenttrial](https://github.com/hamednourhani/agenttrial).
+Standalone benchmark Suite Packs for [`agenttrial`](https://github.com/hamednourhani/agenttrial) ([PyPI](https://pypi.org/project/agenttrial/)).
+
+## Published Suites
+
+| Suite | Tasks | Active Scenarios | Language / Gate | Extras |
+| --- | ---: | ---: | --- | --- |
+| [`codebase-decay-b2b-retail-py`](codebase-decay-b2b-retail-py/) | `37` | `68` | Python (`python_subprocess`) | Reference implementation, treatment guide, conformance & mutation tests |
 
 ## Layout
 
@@ -28,13 +34,19 @@ agenttrial-suites/
 
 ## Usage
 
-Validate a Suite Pack with `agenttrial`:
+Install `agenttrial` from PyPI (`Python 3.11+`):
+
+```bash
+pip install agenttrial      # or: pipx install agenttrial / uv tool install agenttrial
+```
+
+Validate a Suite Pack offline (free, zero API calls):
 
 ```bash
 agenttrial validate codebase-decay-b2b-retail-py/suite
 ```
 
-Run an experiment arm against a Suite Pack (for example, pointing `--suite` at `codebase-decay-b2b-retail-py/suite`):
+Run an experiment arm against a Suite Pack:
 
 ```bash
 agenttrial run \
@@ -45,16 +57,32 @@ agenttrial run \
   --agent direct_api \
   --base-url https://api.example.com/v1 \
   --model <model> \
-  --api-key-env <ENV_VAR> \
-  --max-iters 10
+  --api-key-env <ENV_VAR>
 ```
 
-Pass the optional treatment guide to a second arm with `--context codebase-decay-b2b-retail-py/treatments/path_a_guide.md`.
+Pass the optional treatment guide to a second arm on the same `--experiment-id` (omitting `--suite` so both arms share the frozen snapshot):
+
+```bash
+agenttrial run \
+  --experiment-id exp01-b2b-py \
+  --arm guided \
+  --runs-root ./runs \
+  --agent direct_api \
+  --base-url https://api.example.com/v1 \
+  --model <model> \
+  --api-key-env <ENV_VAR> \
+  --context codebase-decay-b2b-retail-py/treatments/path_a_guide.md
+```
 
 ## Conformance & Mutation Tests
 
-From an environment where `agenttrial` is installed (for example, using `uv run --project <path-to-agenttrial>`):
+With `agenttrial` installed in your active environment:
 
 ```bash
 pytest codebase-decay-b2b-retail-py/tests -v -s
 ```
+
+## Related Repositories
+
+- **Runner:** [`agenttrial`](https://github.com/hamednourhani/agenttrial) ([PyPI](https://pypi.org/project/agenttrial/))
+- **Published runs & reports:** [`agenttrial-runs`](https://github.com/hamednourhani/agenttrial-runs)
