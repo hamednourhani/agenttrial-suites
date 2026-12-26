@@ -7,6 +7,7 @@ Standalone benchmark Suite Packs for [`agenttrial`](https://github.com/hamednour
 | Suite | Tasks | Active Scenarios | Language / Gate | Extras |
 | --- | ---: | ---: | --- | --- |
 | [`codebase-decay-b2b-retail-py`](codebase-decay-b2b-retail-py/) | `37` | `68` | Python (`python_subprocess`) | Reference implementation, treatment guide, conformance & mutation tests |
+| [`codebase-decay-b2b-retail-py-compact`](codebase-decay-b2b-retail-py-compact/) | `23` | `68` | Python (`python_subprocess`) | Reference implementation, treatment guide (`guided_v2`), conformance & mutation tests |
 
 ## Layout
 
