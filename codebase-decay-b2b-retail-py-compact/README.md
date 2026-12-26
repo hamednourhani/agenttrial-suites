@@ -69,6 +69,7 @@ Each task runs cumulatively against all active scenarios from current and earlie
   - `suite/` - pure runtime Suite Pack (`suite.json`, `standing_brief.md`, `hooks.py`, `tasks/`, `scenarios/`).
   - `reference/b2b_retail/` - test-only reference implementation (never snapshotted).
   - `treatments/guided_v2_guide.md` - optional `--context` engineering guide with no stale tool references (never snapshotted).
+  - `treatments/known_roadmap.md` - optional `--context` high-level product roadmap for the Known Roadmap experiment (no diagrams, no coding or architecture rules; never snapshotted).
   - `tests/` - conformance (`test_conformance.py`) and mutation (`test_mutations.py`) tests.
 - **Verification (`agenttrial v0.3.0`):**
   - `agenttrial validate`: passes (`suite_id=codebase-decay-b2b-retail-py-compact`, `23` tasks).
