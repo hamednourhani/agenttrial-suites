@@ -8,6 +8,7 @@ Standalone benchmark Suite Packs for [`agenttrial`](https://github.com/hamednour
 | --- | ---: | ---: | --- | --- |
 | [`codebase-decay-b2b-retail-py`](codebase-decay-b2b-retail-py/) | `37` | `68` | Python (`python_subprocess`) | Reference implementation, treatment guide, conformance & mutation tests |
 | [`codebase-decay-b2b-retail-py-compact`](codebase-decay-b2b-retail-py-compact/) | `23` | `68` | Python (`python_subprocess`) | Reference implementation, treatment guide (`guided_v2`), conformance & mutation tests |
+| [`karvian-facts`](karvian-facts/) | `1` | `7` | Python (`python_subprocess`) | Minimal `--context` A/B example; reference implementation, fact-sheet treatment, conformance test |
 
 ## Layout
 
