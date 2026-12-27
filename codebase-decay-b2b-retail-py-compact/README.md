@@ -70,6 +70,13 @@ Each task runs cumulatively against all active scenarios from current and earlie
   - `reference/b2b_retail/` - test-only reference implementation (never snapshotted).
   - `treatments/guided_v2_guide.md` - optional `--context` engineering guide with no stale tool references (never snapshotted).
   - `treatments/known_roadmap.md` - optional `--context` high-level product roadmap for the Known Roadmap experiment (no diagrams, no coding or architecture rules; never snapshotted).
+  - `treatments/known_roadmap_v3.md` - ordered 23-release product roadmap (`exp03` arm `unguided-roadmap-v3`; pure product sequence, zero code rules).
+  - `treatments/known_roadmap_v4.md` - `known_roadmap_v3.md` plus 4 lightweight structure recommendations (`exp03` arm `unguided-roadmap-v4`; no `ARCHITECTURE.md` or refactoring demand).
+  - `treatments/lightweight_hints_only.md` - blind 4 lightweight structure recommendations only (`exp03` arm `hints-only`; zero roadmap or future domain names).
+  - `treatments/hints_only_with_map.md` - `lightweight_hints_only.md` plus living `ARCHITECTURE.md` navigation map (`exp03` arm `hints-only-with-map`).
+  - `treatments/guided_no_refactor.md` - `guided_v2_guide.md` minus §4 Continuous Refactoring with softened Rule-of-Three DRY (`exp03` arm `guided-no-refactor`).
+  - `treatments/refactor_only.md` - continuous refactoring and eager DRY rules only (`exp03` arm `refactor-only`; no module rules or map).
+  - `treatments/bloated_context.md` - Factor 18 stress test: `guided_v2_guide.md` plus strict enterprise DDD caps and irrelevant org handbook skills (`exp03` arm `bloated-context`).
   - `tests/` - conformance (`test_conformance.py`) and mutation (`test_mutations.py`) tests.
 - **Verification (`agenttrial v0.3.0`):**
   - `agenttrial validate`: passes (`suite_id=codebase-decay-b2b-retail-py-compact`, `23` tasks).
