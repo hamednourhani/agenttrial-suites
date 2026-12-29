@@ -86,11 +86,12 @@ To run one, clone both repositories, make an arm folder (start from the blueprin
 export AGENT_API_KEY="$YOUR_KEY_VARIABLE"
 agenttrial build --suite karvian-facts-v1 \
   --blueprint ../agenttrial-blueprints/blueprints/longitudinal/python-dev-one-gate \
-  --runs-root ./runs --experiment exp01 --arm unguided --treatment arms/unguided
-agenttrial run --runs-root ./runs --experiment exp01 --arm unguided --yes
+  --runs-root ./runs --experiment exp01
+agenttrial run --runs-root ./runs --experiment exp01 --arm unguided \
+  --treatment arms/unguided --yes
 ```
 
-`build` builds the blueprint's Docker images and freezes the suite and the blueprint into the experiment. The facts about the program the agent writes (package name, entry point, invariant hook) are suite content: each suite has them in `files/settings/system.json`, which the blueprint's smoke check and gate read. An arm never needs them.
+`build` is done once per experiment: it builds the blueprint's Docker images and freezes the suite and the blueprint into the experiment. Each arm is frozen by its first `run`, with no new `build`. The facts about the program the agent writes (package name, entry point, invariant hook) are suite content: each suite has them in `files/settings/system.json`, which the blueprint's smoke check and gate read. An arm never needs them.
 
 Their conformance tests need a checkout of `agenttrial-blueprints` next to this repository (or `AGENTTRIAL_BLUEPRINTS` set to its folder).
 
