@@ -80,7 +80,7 @@ agenttrial run \
 
 The folders ending in `-v1` are the same three suites in the format of `agenttrial` 1.0 (the originals above stay for 0.x). A `-v1` suite holds only the content (tasks, hidden checks, brief, guides) and names its blueprint, `python-dev-one-gate`, in `suite.yaml`. How it runs (flow, stages, images) is in that blueprint, in the [agenttrial-blueprints](https://github.com/hamednourhani/agenttrial-blueprints) repository.
 
-To run one, clone both repositories, make an arm folder (start from the suite's `treatments/unguided/` where it exists, or the blueprint's `treatment-templates/model/`; set `MODEL` and `BASE_URL`; a guide is a file the arm lists under `files:`), export the key under the name the stage lists, then build and run:
+To run one, clone both repositories, make an arm folder (start from the blueprint's `treatment-templates/model/`; set `MODEL` and `BASE_URL`; a guide is a file the arm lists under `files:`), export the key under the name the stage lists, then build and run:
 
 ```bash
 export AGENT_API_KEY="$YOUR_KEY_VARIABLE"
@@ -90,7 +90,7 @@ agenttrial build --suite karvian-facts-v1 \
 agenttrial run --runs-root ./runs --experiment exp01 --arm unguided --yes
 ```
 
-`build` builds the blueprint's Docker images and freezes the suite and the blueprint into the experiment. The settings of the system under test (package name, entry point, invariant hook) are stage settings: the blueprint's defaults fit `karvian-facts-v1`; the two retail suites set theirs in `treatments/unguided/treatment.yaml`, which an arm copies.
+`build` builds the blueprint's Docker images and freezes the suite and the blueprint into the experiment. The facts about the program the agent writes (package name, entry point, invariant hook) are suite content: each suite has them in `files/settings/system.json`, which the blueprint's smoke check and gate read. An arm never needs them.
 
 Their conformance tests need a checkout of `agenttrial-blueprints` next to this repository (or `AGENTTRIAL_BLUEPRINTS` set to its folder).
 

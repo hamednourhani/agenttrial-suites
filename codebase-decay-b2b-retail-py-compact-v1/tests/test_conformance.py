@@ -7,6 +7,7 @@ The smoke and gate code is the blueprint's own library.
 
 from __future__ import annotations
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -19,15 +20,16 @@ _CATALOG = Path(os.environ.get("AGENTTRIAL_BLUEPRINTS", ROOT.parents[1] / "agent
 BLUEPRINT = _CATALOG / "blueprints" / "longitudinal" / "python-dev-one-gate"
 
 
+def _system() -> dict[str, str]:
+    """The suite's own facts about the program the agent writes."""
+    path = ROOT / "files" / "settings" / "system.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def _env(stage: str) -> dict[str, str]:
-    """The blueprint's settings for a stage, with this suite's own arm laid over them."""
+    """The blueprint's stage settings, with this suite's facts laid over them."""
     doc = yaml.safe_load((BLUEPRINT / "stages" / f"{stage}.yaml").read_text(encoding="utf-8"))
-    env = dict(doc["spec"]["run"]["env"])
-    arm = ROOT / "treatments" / "unguided" / "treatment.yaml"
-    if arm.is_file():
-        over = yaml.safe_load(arm.read_text(encoding="utf-8"))["spec"].get("stages", {})
-        env.update(over.get(stage, {}).get("run", {}).get("env", {}))
-    return env
+    return {**doc["spec"]["run"]["env"], **_system()}
 
 
 def test_suite_validates_against_its_blueprint() -> None:
