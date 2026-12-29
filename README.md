@@ -94,8 +94,6 @@ agenttrial run --runs-root ./runs --experiment exp01 --arm unguided --yes
 
 Their conformance tests need a checkout of `agenttrial-blueprints` next to this repository (or `AGENTTRIAL_BLUEPRINTS` set to its folder).
 
-> Version note: these suites and the runs made from them with 0.7.0 are frozen for 0.7.0. Version 1.x uses the refactored flow (suite plus blueprint, `build` before `run`).
-
 ## Conformance & Mutation Tests
 
 With `agenttrial` installed in your active environment:
