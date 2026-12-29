@@ -3,8 +3,9 @@ version: v1
 name: smoke
 title: Smoke check (compiles, imports, boots)
 spec:
+  environment: checks-image
+  timeout_seconds: 900
   run:
-    environment: checks-image
     command:
     - python
     - /opt/stage/smoke.py
@@ -13,4 +14,3 @@ spec:
       TARGET: b2b_retail:create_system
       EXPECT_METHOD: handle
       TIMEOUT_SECONDS: '30'
-    timeout_seconds: 900
