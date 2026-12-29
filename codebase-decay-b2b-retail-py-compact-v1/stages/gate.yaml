@@ -1,0 +1,16 @@
+kind: Stage
+version: v1
+name: gate
+title: Gate (cumulative black-box scenarios)
+spec:
+  run:
+    environment: checks-image
+    command:
+    - python
+    - /opt/stage/gate.py
+    env:
+      PACKAGE: b2b_retail
+      TARGET: b2b_retail:create_system
+      INVARIANT_HOOK: hooks.py:check_ledger_invariants
+      TIMEOUT_SECONDS: '30'
+    timeout_seconds: 900

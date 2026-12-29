@@ -1,0 +1,15 @@
+kind: Suite
+version: v2
+name: karvian-facts-v1
+spec:
+  description: Karvian postal facts (one-word answers)
+  flow: default
+  task_file: task.md
+  tasks:
+  - id: task_01
+    file: tasks/task_01.md
+  files:
+  - from: prompts
+    to: prompts
+  - from: files/checks
+    to: checks
