@@ -3,8 +3,7 @@ version: v2
 name: karvian-facts-v1
 spec:
   description: Karvian postal facts (one-word answers)
-  flow: default
-  task_file: task.md
+  blueprint: python-dev-one-gate
   tasks:
   - id: task_01
     file: tasks/task_01.md

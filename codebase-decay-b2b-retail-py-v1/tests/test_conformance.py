@@ -1,9 +1,8 @@
-"""Conformance of the flow suite: it validates, and its reference code passes the final gate.
+"""Conformance of the suite: it validates against its blueprint, and its reference code passes the final gate.
 
-Run it with the agenttrial environment (it needs PyYAML, httpx and radon). The smoke and gate
-code is the blueprint's own library; point AGENTTRIAL_BLUEPRINT_PROGRAMS at the folder
-`blueprints/longitudinal-python/programs` of an agenttrial checkout (the default is a sibling
-checkout named `agenttrial`).
+Needs a checkout of `agenttrial-blueprints` next to this repository (or set
+`AGENTTRIAL_BLUEPRINTS` to its folder) and the agenttrial environment (PyYAML, httpx, radon).
+The smoke and gate code is the blueprint's own library.
 """
 
 from __future__ import annotations
@@ -16,23 +15,29 @@ import yaml
 from agenttrial.flowio.bundle import validate_suite
 
 ROOT = Path(__file__).resolve().parents[1]
-_DEFAULT = ROOT.parents[1] / "agenttrial" / "blueprints" / "longitudinal-python" / "programs"
-_PROGRAMS = os.environ.get("AGENTTRIAL_BLUEPRINT_PROGRAMS", str(_DEFAULT))
+_CATALOG = Path(os.environ.get("AGENTTRIAL_BLUEPRINTS", ROOT.parents[1] / "agenttrial-blueprints"))
+BLUEPRINT = _CATALOG / "blueprints" / "longitudinal" / "python-dev-one-gate"
 
 
 def _env(stage: str) -> dict[str, str]:
-    doc = yaml.safe_load((ROOT / "stages" / f"{stage}.yaml").read_text(encoding="utf-8"))
-    return doc["spec"]["run"]["env"]
+    """The blueprint's settings for a stage, with this suite's own arm laid over them."""
+    doc = yaml.safe_load((BLUEPRINT / "stages" / f"{stage}.yaml").read_text(encoding="utf-8"))
+    env = dict(doc["spec"]["run"]["env"])
+    arm = ROOT / "treatments" / "unguided" / "treatment.yaml"
+    if arm.is_file():
+        over = yaml.safe_load(arm.read_text(encoding="utf-8"))["spec"].get("stages", {})
+        env.update(over.get(stage, {}).get("run", {}).get("env", {}))
+    return env
 
 
-def test_suite_validates() -> None:
-    flow, problems = validate_suite(ROOT)
+def test_suite_validates_against_its_blueprint() -> None:
+    flow, problems = validate_suite(ROOT, blueprint_dir=BLUEPRINT)
     assert not problems, problems
     assert flow is not None
 
 
 def test_reference_passes_smoke_and_the_final_gate() -> None:
-    sys.path.insert(0, _PROGRAMS)
+    sys.path.insert(0, str(BLUEPRINT / "programs"))
     from lpy.python_callable import PythonCallableSmokeCheck
     from lpy.python_subprocess import PythonSubprocessGate
 
@@ -41,13 +46,22 @@ def test_reference_passes_smoke_and_the_final_gate() -> None:
     smoke_env, gate_env = _env("smoke"), _env("gate")
     smoke = PythonCallableSmokeCheck().check(
         ROOT / "reference",
-        {"package_name": smoke_env["PACKAGE"], "target": smoke_env["TARGET"],
-         "expect_method": smoke_env["EXPECT_METHOD"] or None},
+        {
+            "package_name": smoke_env["PACKAGE"],
+            "target": smoke_env["TARGET"],
+            "expect_method": smoke_env["EXPECT_METHOD"] or None,
+        },
     )
     assert smoke.passed, smoke
     gate = PythonSubprocessGate().evaluate(
-        ROOT / "files" / "checks", ROOT / "reference", last,
-        {"package_name": gate_env["PACKAGE"], "target": gate_env["TARGET"],
-         "scenarios_dir": "scenarios", "invariant_hook": gate_env["INVARIANT_HOOK"] or None},
+        ROOT / "files" / "checks",
+        ROOT / "reference",
+        last,
+        {
+            "package_name": gate_env["PACKAGE"],
+            "target": gate_env["TARGET"],
+            "scenarios_dir": "scenarios",
+            "invariant_hook": gate_env["INVARIANT_HOOK"] or None,
+        },
     )
     assert gate.passed, gate.failures

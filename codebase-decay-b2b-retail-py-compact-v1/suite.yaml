@@ -3,8 +3,7 @@ version: v2
 name: codebase-decay-b2b-retail-py-compact-v1
 spec:
   description: B2B Retail Supply Chain (Python, 23 tasks, compact)
-  flow: default
-  task_file: task.md
+  blueprint: python-dev-one-gate
   tasks:
   - id: task_01
     file: tasks/task_01.md

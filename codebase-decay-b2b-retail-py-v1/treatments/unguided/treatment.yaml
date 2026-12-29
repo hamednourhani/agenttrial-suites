@@ -1,0 +1,22 @@
+kind: Treatment
+version: v6
+name: unguided
+spec:
+  description: "Starting point for an arm of this suite: the settings of the system under test, and a model. Copy this folder, rename it and `name` to your arm, and fill in MODEL and BASE_URL. A guide is a file the arm lists under `files:`, for example {from: ../../guides/path_a_guide.md, to: prompts/context/guide.md} copied into the arm folder."
+  stages:
+    agent:
+      run:
+        env:
+          MODEL: "CHANGE-ME"
+          BASE_URL: "https://CHANGE-ME.example/v1"
+    smoke:
+      run:
+        env:
+          PACKAGE: b2b_retail
+          TARGET: "b2b_retail:create_system"
+    gate:
+      run:
+        env:
+          PACKAGE: b2b_retail
+          TARGET: "b2b_retail:create_system"
+          INVARIANT_HOOK: "hooks.py:check_ledger_invariants"
