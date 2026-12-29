@@ -1,15 +1,23 @@
-"""Conformance of the flow suite: it validates, and its reference code passes the final gate."""
+"""Conformance of the flow suite: it validates, and its reference code passes the final gate.
+
+Run it with the agenttrial environment (it needs PyYAML, httpx and radon). The smoke and gate
+code is the blueprint's own library; point AGENTTRIAL_BLUEPRINT_PROGRAMS at the folder
+`blueprints/longitudinal-python/programs` of an agenttrial checkout (the default is a sibling
+checkout named `agenttrial`).
+"""
 
 from __future__ import annotations
 
+import os
+import sys
 from pathlib import Path
 
 import yaml
-from agenttrial.adapters.python_callable import PythonCallableSmokeCheck
-from agenttrial.adapters.python_subprocess import PythonSubprocessGate
 from agenttrial.flowio.bundle import validate_suite
 
 ROOT = Path(__file__).resolve().parents[1]
+_DEFAULT = ROOT.parents[1] / "agenttrial" / "blueprints" / "longitudinal-python" / "programs"
+_PROGRAMS = os.environ.get("AGENTTRIAL_BLUEPRINT_PROGRAMS", str(_DEFAULT))
 
 
 def _env(stage: str) -> dict[str, str]:
@@ -24,6 +32,10 @@ def test_suite_validates() -> None:
 
 
 def test_reference_passes_smoke_and_the_final_gate() -> None:
+    sys.path.insert(0, _PROGRAMS)
+    from lpy.python_callable import PythonCallableSmokeCheck
+    from lpy.python_subprocess import PythonSubprocessGate
+
     suite = yaml.safe_load((ROOT / "suite.yaml").read_text(encoding="utf-8"))
     last = suite["spec"]["tasks"][-1]["id"]
     smoke_env, gate_env = _env("smoke"), _env("gate")
