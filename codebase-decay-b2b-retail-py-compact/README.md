@@ -1,5 +1,10 @@
 # codebase-decay-b2b-retail-py-compact
 
+> [!NOTE]
+> **Version.** This suite is in the agenttrial 0.x format, so it does not run with agenttrial 1.0.
+> Run it, and read or resume its results, with agenttrial 0.7.0 (or a later 0.7.x patch): `pip install "agenttrial>=0.7,<1"`.
+> For agenttrial 1.0 use the matching `-v1` folder: `codebase-decay-b2b-retail-py-compact-v1`.
+
 A 23-task compaction of [`codebase-decay-b2b-retail-py`](../codebase-decay-b2b-retail-py/) (37 tasks -> 23 tasks) built to preserve the exact same end-product complexity, 87 operations, and 68 active black-box scenarios (+ 5 superseded) while reducing per-task session overhead.
 
 > **Blind-delivery note:** This `README.md` lives outside `suite/`. When running `agenttrial run --suite codebase-decay-b2b-retail-py-compact/suite`, only `suite/` is snapshotted and delivered to the agent one task at a time - never this file, `reference/`, `treatments/`, or `tests/`.

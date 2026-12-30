@@ -1,5 +1,10 @@
 # karvian-facts
 
+> [!NOTE]
+> **Version.** This suite is in the agenttrial 0.x format, so it does not run with agenttrial 1.0.
+> Run it, and read or resume its results, with agenttrial 0.7.0 (or a later 0.7.x patch): `pip install "agenttrial>=0.7,<1"`.
+> For agenttrial 1.0 use the matching `-v1` folder: `karvian-facts-v1`.
+
 A minimal 1-task example Suite Pack for quickly trying [`agenttrial`](https://github.com/hamednourhani/agenttrial) and verifying `--context` A/B comparisons.
 
 It asks an agent to implement `ask` for six fictional questions about the "Karvian Postal Convention (2019)". Without the fact sheet (`control`), the model must guess; with the fact sheet passed via `--context` (`with-fact`), it has the authoritative answers. Running with `--max-iters 1` prevents gate feedback from revealing the expected words on retry.
