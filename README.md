@@ -93,7 +93,9 @@ These suites ship no stub arm, so the first real run costs money. To check your 
 The tests run the suite's reference solution against its hidden checks and prove that they pass. They need the agenttrial environment (PyYAML, httpx, radon) and a clone of `agenttrial-blueprints` next to this repository (or `AGENTTRIAL_BLUEPRINTS` set to its folder):
 
 ```bash
+# one suite at a time: the three test files share a name
 pytest karvian-facts-v1/tests -v
+pytest codebase-decay-b2b-retail-py-compact-v1/tests -v
 pytest codebase-decay-b2b-retail-py-v1/tests -v
 ```
 
