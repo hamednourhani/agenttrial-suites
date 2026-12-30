@@ -1,0 +1,5 @@
+{
+  "PACKAGE": "app",
+  "TARGET": "app:create_system",
+  "INVARIANT_HOOK": ""
+}
