@@ -7,7 +7,7 @@ A B2B retail supply-chain service that grows over 23 tasks. After every task the
 | Tasks | 23 tasks |
 | Hidden scenarios | 73 hidden scenarios (68 active) |
 | Blueprint | `java-dev-one-gate` (Java 21 and Gradle 8, JSON lines on stdin/stdout) |
-| Guides to test as an arm | none shipped in this folder (reuses guides from `codebase-decay-b2b-retail-py-compact-v1/guides/` or your own treatment folder) |
+| Guides to test as an arm | two language-neutral guides in `guides/`: `hints_only_with_map.md` (4 structure hints and a living `ARCHITECTURE.md`; the guide of the Go, TypeScript and Java runs `exp05` to `exp07`) and `lightweight_hints_only.md` (the same hints without the map) |
 
 ## Run it
 
@@ -19,4 +19,5 @@ Install [agenttrial](https://github.com/hamednourhani/agenttrial/blob/main/docs/
 - The agent never sees `files/checks/` (the hidden scenarios). They are only mounted for the gate.
 - `files/settings/system.json` provides `BUILD_COMMAND` and `RUN_COMMAND` for the smoke check and the gate.
 - `INVARIANT_HOOK` / `run_hook` is Python-only and is not executed by the Java blueprint's `check.py`.
+- To test a guide, make an arm folder with a `treatment.yaml` and a `context/` folder holding the guide, as in [`arms/guided` of exp07-b2b-compact-java](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp07-b2b-compact-java/arms/guided).
 - No reference solution or conformance test suite ships yet; this suite validates with `agenttrial validate` and has been exercised through `task_11` in `agenttrial-runs`.
