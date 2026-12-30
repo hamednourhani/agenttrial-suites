@@ -35,11 +35,13 @@ You need [agenttrial installed](https://github.com/hamednourhani/agenttrial/blob
 
 ```bash
 git clone https://github.com/hamednourhani/agenttrial-blueprints.git
-BP=agenttrial-blueprints/blueprints/longitudinal/python-dev-one-gate
-
-agenttrial validate agenttrial-suites/karvian-facts-v1 --blueprint "$BP"
-agenttrial build --suite agenttrial-suites/karvian-facts-v1 --blueprint "$BP" \
-  --runs-root ~/runs --experiment karvian
+agenttrial validate agenttrial-suites/karvian-facts-v1 \
+  --blueprint agenttrial-blueprints/blueprints/longitudinal/python-dev-one-gate
+agenttrial build \
+  --suite agenttrial-suites/karvian-facts-v1 \
+  --blueprint agenttrial-blueprints/blueprints/longitudinal/python-dev-one-gate \
+  --runs-root ~/runs \
+  --experiment karvian
 ```
 
 `build` is done once per experiment: it checks the suite against the blueprint, builds the blueprint's images, and freezes both.
@@ -47,11 +49,20 @@ agenttrial build --suite agenttrial-suites/karvian-facts-v1 --blueprint "$BP" \
 An **arm** is a folder that says what differs in one setup. Start from the blueprint's model template and fill in the model and the endpoint:
 
 ```bash
-cp -r "$BP/treatment-templates/model" arms/unguided      # set name: unguided, MODEL and BASE_URL
-export AGENT_API_KEY="$YOUR_KEY_VARIABLE"                # the stage reads this name; the value stays in your shell
-agenttrial run --runs-root ~/runs --experiment karvian \
-  --arm unguided --treatment arms/unguided --yes
-agenttrial report --runs-root ~/runs --experiment karvian
+# set name: unguided, MODEL and BASE_URL
+cp -r \
+  agenttrial-blueprints/blueprints/longitudinal/python-dev-one-gate/treatment-templates/model \
+  arms/unguided
+export AGENT_API_KEY="$YOUR_KEY_VARIABLE"  # the stage reads this name; the value stays in your shell
+agenttrial run \
+  --runs-root ~/runs \
+  --experiment karvian \
+  --arm unguided \
+  --treatment arms/unguided \
+  --yes
+agenttrial report \
+  --runs-root ~/runs \
+  --experiment karvian
 ```
 
 To test a guide, make a second arm that brings it into the workspace, and run it on the same experiment (no new `build`):
@@ -63,8 +74,12 @@ arms/with-guide/
 ```
 
 ```bash
-agenttrial run --runs-root ~/runs --experiment karvian \
-  --arm with-guide --treatment arms/with-guide --yes
+agenttrial run \
+  --runs-root ~/runs \
+  --experiment karvian \
+  --arm with-guide \
+  --treatment arms/with-guide \
+  --yes
 ```
 
 Change one thing between arms and keep a control. Step by step, with every flag explained: [run an experiment](https://github.com/hamednourhani/agenttrial/blob/main/docs/how-to/run-an-experiment.md) and [compare two setups](https://github.com/hamednourhani/agenttrial/blob/main/docs/how-to/compare-setups.md).
