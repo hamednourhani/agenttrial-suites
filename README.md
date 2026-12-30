@@ -1,109 +1,93 @@
 # agenttrial-suites
 
-Standalone benchmark Suite Packs for [`agenttrial`](https://github.com/hamednourhani/agenttrial) ([PyPI](https://pypi.org/project/agenttrial/)).
+Real suites for [agenttrial](https://github.com/hamednourhani/agenttrial): tasks that build on each other, with hidden checks after every task, ready to compare AI coding setups on.
 
-## Published Suites
+A **suite** is the content of an experiment: the tasks in order, a public brief, the hidden checks, and optional guides to test. It names the **blueprint** it runs on and holds nothing about how it runs. The blueprint (the flow, the stages, the images) is in [agenttrial-blueprints](https://github.com/hamednourhani/agenttrial-blueprints).
 
-| Suite | Tasks | Active Scenarios | Language / Gate | Extras |
+## The suites
+
+| Suite | Tasks | Hidden scenarios | Blueprint | Guides to test |
 | --- | ---: | ---: | --- | --- |
-| [`codebase-decay-b2b-retail-py`](codebase-decay-b2b-retail-py/) | `37` | `68` | Python (`python_subprocess`) | Reference implementation, treatment guide, conformance & mutation tests |
-| [`codebase-decay-b2b-retail-py-compact`](codebase-decay-b2b-retail-py-compact/) | `23` | `68` | Python (`python_subprocess`) | Reference implementation, treatment guide (`guided_v2`), conformance & mutation tests |
-| [`karvian-facts`](karvian-facts/) | `1` | `7` | Python (`python_subprocess`) | Minimal `--context` A/B example; reference implementation, fact-sheet treatment, conformance test |
+| [`karvian-facts-v1`](karvian-facts-v1/) | 1 | 7 | `python-dev-one-gate` | a convention sheet (`karvian_convention.md`) |
+| [`codebase-decay-b2b-retail-py-compact-v1`](codebase-decay-b2b-retail-py-compact-v1/) | 23 | 73 (68 active) | `python-dev-one-gate` | nine guides, from a guided one to a bloated one |
+| [`codebase-decay-b2b-retail-py-v1`](codebase-decay-b2b-retail-py-v1/) | 37 | 73 (68 active) | `python-dev-one-gate` | `guided_v2_guide.md`, `path_a_guide.md` |
 
-## Layout
+- **`karvian-facts-v1`** is the smallest: one task, seven hidden scenarios. A cheap way to try a real model, and to see how a guide changes the result.
+- **The two `codebase-decay` suites** grow a B2B retail supply-chain service over many tasks. After every task the gate re-runs the hidden checks of all tasks so far, so you can see whether later work breaks earlier work. The compact one has fewer tasks and the same scenarios. "Active" means the scenarios still run at the last task: a later scenario can replace an earlier one on purpose.
 
-Each suite lives in its own self-contained folder with the pure runtime Suite Pack isolated under `suite/` (so `agenttrial run --suite <suite-name>/suite` snapshots only the runtime files, never `reference/`, `treatments/`, or `tests/`):
+Each suite folder looks like this:
 
 ```text
-agenttrial-suites/
-├── README.md
-├── .gitignore
-└── codebase-decay-b2b-retail-py/
-    ├── suite/              # pure runtime Suite Pack (--suite codebase-decay-b2b-retail-py/suite)
-    │   ├── suite.json
-    │   ├── standing_brief.md
-    │   ├── hooks.py
-    │   ├── tasks/
-    │   └── scenarios/
-    ├── reference/          # reference implementation (not snapshotted)
-    │   └── b2b_retail/
-    ├── treatments/         # optional --context guides (not snapshotted)
-    │   └── path_a_guide.md
-    └── tests/              # conformance & mutation tests for this suite
-        ├── test_conformance.py
-        └── test_mutations.py
+karvian-facts-v1/
+  suite.yaml          the suite: its blueprint, its tasks, which folders go to the workspace
+  tasks/              one prompt per task
+  prompts/            the public brief, shown before every task
+  files/checks/       the hidden checks (only the gate can read them)
+  files/settings/     facts about the program the agent writes (package, entry point)
+  guides/             optional context files, to test as an arm
+  reference/          a reference solution, for the free proof (not part of the suite)
+  tests/              conformance tests for this suite
 ```
 
-## Usage
+## Run one
 
-Install `agenttrial` from PyPI (`Python 3.11+`):
+You need [agenttrial installed](https://github.com/hamednourhani/agenttrial/blob/main/docs/start/install.md), Docker, a clone of this repository, a clone of the blueprints repository next to it, and a key for a model behind an OpenAI-compatible endpoint.
 
 ```bash
-pip install agenttrial      # or: pipx install agenttrial / uv tool install agenttrial
+git clone https://github.com/hamednourhani/agenttrial-blueprints.git
+BP=agenttrial-blueprints/blueprints/longitudinal/python-dev-one-gate
+
+agenttrial validate agenttrial-suites/karvian-facts-v1 --blueprint "$BP"
+agenttrial build --suite agenttrial-suites/karvian-facts-v1 --blueprint "$BP" \
+  --runs-root ~/runs --experiment karvian
 ```
 
-Validate a Suite Pack offline (free, zero API calls):
+`build` is done once per experiment: it checks the suite against the blueprint, builds the blueprint's images, and freezes both.
+
+An **arm** is a folder that says what differs in one setup. Start from the blueprint's model template and fill in the model and the endpoint:
 
 ```bash
-agenttrial validate codebase-decay-b2b-retail-py/suite
+cp -r "$BP/treatment-templates/model" arms/unguided      # set name: unguided, MODEL and BASE_URL
+export AGENT_API_KEY="$YOUR_KEY_VARIABLE"                # the stage reads this name; the value stays in your shell
+agenttrial run --runs-root ~/runs --experiment karvian \
+  --arm unguided --treatment arms/unguided --yes
+agenttrial report --runs-root ~/runs --experiment karvian
 ```
 
-Run an experiment arm against a Suite Pack:
+To test a guide, make a second arm that brings it into the workspace, and run it on the same experiment (no new `build`):
+
+```text
+arms/with-guide/
+  treatment.yaml       the same settings as unguided, plus: files: [{from: context, to: prompts/context}]
+  context/guide.md     a copy of agenttrial-suites/karvian-facts-v1/guides/karvian_convention.md
+```
 
 ```bash
-agenttrial run \
-  --suite codebase-decay-b2b-retail-py/suite \
-  --experiment-id exp01-b2b-py \
-  --arm unguided \
-  --runs-root ./runs \
-  --agent direct_api \
-  --base-url https://api.example.com/v1 \
-  --model <model> \
-  --api-key-env <ENV_VAR>
+agenttrial run --runs-root ~/runs --experiment karvian \
+  --arm with-guide --treatment arms/with-guide --yes
 ```
 
-Pass the optional treatment guide to a second arm on the same `--experiment-id` (omitting `--suite` so both arms share the frozen snapshot):
+Change one thing between arms and keep a control. Step by step, with every flag explained: [run an experiment](https://github.com/hamednourhani/agenttrial/blob/main/docs/how-to/run-an-experiment.md) and [compare two setups](https://github.com/hamednourhani/agenttrial/blob/main/docs/how-to/compare-setups.md).
+
+## Try it for free first
+
+These suites ship no stub arm, so the first real run costs money. To check your machine and the images for free, build and run the example suite of the same blueprint, which has a `stub` arm (a fake agent that replays fixed answers, with no model and no key): see `examples/python-dev-one-gate` in the blueprints repository. Start a suite with `--tasks task_01..task_01` for a cheap first look.
+
+## Conformance tests
+
+The tests run the suite's reference solution against its hidden checks and prove that they pass. They need the agenttrial environment (PyYAML, httpx, radon) and a clone of `agenttrial-blueprints` next to this repository (or `AGENTTRIAL_BLUEPRINTS` set to its folder):
 
 ```bash
-agenttrial run \
-  --experiment-id exp01-b2b-py \
-  --arm guided \
-  --runs-root ./runs \
-  --agent direct_api \
-  --base-url https://api.example.com/v1 \
-  --model <model> \
-  --api-key-env <ENV_VAR> \
-  --context codebase-decay-b2b-retail-py/treatments/path_a_guide.md
+pytest karvian-facts-v1/tests -v
+pytest codebase-decay-b2b-retail-py-v1/tests -v
 ```
 
-## Flow-runner copies (`*-v1`)
+## Older folders (agenttrial 0.x)
 
-The folders ending in `-v1` are the same three suites in the format of `agenttrial` 1.0 (the originals above stay for 0.x). A `-v1` suite holds only the content (tasks, hidden checks, brief, guides) and names its blueprint, `python-dev-one-gate`, in `suite.yaml`. How it runs (flow, stages, images) is in that blueprint, in the [agenttrial-blueprints](https://github.com/hamednourhani/agenttrial-blueprints) repository.
+The folders without the `-v1` suffix (`karvian-facts`, `codebase-decay-b2b-retail-py`, `codebase-decay-b2b-retail-py-compact`) are the same three suites in the format of agenttrial 0.7, kept so published 0.x results can still be reproduced. Use them with `pip install "agenttrial<1"`; version 1 does not read them. For anything new, use the `-v1` folders.
 
-To run one, clone both repositories, make an arm folder (start from the blueprint's `treatment-templates/model/`; set `MODEL` and `BASE_URL`; a guide is a file the arm lists under `files:`), export the key under the name the stage lists, then build and run:
+## Related repositories
 
-```bash
-export AGENT_API_KEY="$YOUR_KEY_VARIABLE"
-agenttrial build --suite karvian-facts-v1 \
-  --blueprint ../agenttrial-blueprints/blueprints/longitudinal/python-dev-one-gate \
-  --runs-root ./runs --experiment exp01
-agenttrial run --runs-root ./runs --experiment exp01 --arm unguided \
-  --treatment arms/unguided --yes
-```
-
-`build` is done once per experiment: it builds the blueprint's Docker images and freezes the suite and the blueprint into the experiment. Each arm is frozen by its first `run`, with no new `build`. The facts about the program the agent writes (package name, entry point, invariant hook) are suite content: each suite has them in `files/settings/system.json`, which the blueprint's smoke check and gate read. An arm never needs them.
-
-Their conformance tests need a checkout of `agenttrial-blueprints` next to this repository (or `AGENTTRIAL_BLUEPRINTS` set to its folder).
-
-## Conformance & Mutation Tests
-
-With `agenttrial` installed in your active environment:
-
-```bash
-pytest codebase-decay-b2b-retail-py/tests -v -s
-```
-
-## Related Repositories
-
-- **Runner:** [`agenttrial`](https://github.com/hamednourhani/agenttrial) ([PyPI](https://pypi.org/project/agenttrial/))
-- **Published runs & reports:** [`agenttrial-runs`](https://github.com/hamednourhani/agenttrial-runs)
+- **The tool:** [`agenttrial`](https://github.com/hamednourhani/agenttrial) (docs, install, how-to guides)
+- **Blueprints and example suites:** [`agenttrial-blueprints`](https://github.com/hamednourhani/agenttrial-blueprints)
+- **Published runs and reports:** [`agenttrial-runs`](https://github.com/hamednourhani/agenttrial-runs)
