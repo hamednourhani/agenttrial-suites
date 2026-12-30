@@ -90,7 +90,7 @@ These suites ship no stub arm, so the first real run costs money. To check your 
 
 ## Conformance tests
 
-The tests run the suite's reference solution against its hidden checks and prove that they pass. They need the agenttrial environment (PyYAML, httpx, radon) and a clone of `agenttrial-blueprints` next to this repository (or `AGENTTRIAL_BLUEPRINTS` set to its folder):
+The tests run the suite's reference solution against its hidden checks and prove that they pass. They need agenttrial 1.0 (which brings PyYAML) and also `httpx` and `radon`, which agenttrial does not install (`pip install httpx radon`) and a clone of `agenttrial-blueprints` next to this repository (or `AGENTTRIAL_BLUEPRINTS` set to its folder):
 
 ```bash
 # one suite at a time: the three test files share a name
