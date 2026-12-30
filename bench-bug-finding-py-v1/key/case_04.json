@@ -1,0 +1,15 @@
+{
+  "rule": "location",
+  "tags": [
+    "off_list",
+    "validation"
+  ],
+  "targets": [
+    {
+      "id": "region_accepts_spaces",
+      "file": "b2b_retail/system.py",
+      "line": 273,
+      "within": 3
+    }
+  ]
+}

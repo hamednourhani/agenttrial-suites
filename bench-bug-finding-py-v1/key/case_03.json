@@ -1,0 +1,19 @@
+{
+  "rule": "location",
+  "tags": [
+    "listed",
+    "easy"
+  ],
+  "targets": [
+    {
+      "id": "pallet_drops_units_per_case",
+      "file": "b2b_retail/system.py",
+      "line": 207,
+      "within": 3,
+      "scenario": [
+        "task_01:uom_conversions_integral",
+        "task_01:stock_in_out_balance_and_export"
+      ]
+    }
+  ]
+}

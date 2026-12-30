@@ -1,0 +1,8 @@
+{
+  "rule": "location",
+  "tags": [
+    "clean",
+    "refactored"
+  ],
+  "targets": []
+}

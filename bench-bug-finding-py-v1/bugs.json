@@ -1,0 +1,33 @@
+{
+  "description": "One entry per case. `edits` are exact text replacements applied to base/b2b_retail/system.py (count = how many times the old text must occur). `anchor` is text that exists once in the changed file and marks the planted line. `gate` is what the real gate must say about the case (tools/verify_gate.py checks it) and `scenarios` are the ids it must fail with, which are also the ones the key accepts.",
+  "cases": [
+    {"case": "case_01", "name": "idempotency_key_ignored", "tags": ["listed", "omission"], "gate": "fail",
+     "note": "a replayed dispatch with the same idempotency_key but another event_id is no longer answered from the first reply",
+     "edits": [{"old": "        if cached is None:\n            cached = self._dispatch_by_key.get(idempotency_key)\n", "new": ""}],
+     "anchor": "cached = self._dispatch_by_event.get(event_id)", "scenarios": ["task_01:wms_dispatch_and_idempotent_replays"]},
+    {"case": "case_02", "name": "clean", "tags": ["clean"], "gate": "pass", "edits": []},
+    {"case": "case_03", "name": "pallet_drops_units_per_case", "tags": ["listed", "easy"], "gate": "fail",
+     "note": "a pallet converts to quantity * cases_per_pallet, without units_per_case",
+     "edits": [{"old": "return quantity * sku[\"cases_per_pallet\"] * sku[\"units_per_case\"]", "new": "return quantity * sku[\"cases_per_pallet\"]"}],
+     "anchor": "return quantity * sku[\"cases_per_pallet\"]", "scenarios": ["task_01:uom_conversions_integral", "task_01:stock_in_out_balance_and_export"]},
+    {"case": "case_04", "name": "region_accepts_spaces", "tags": ["off_list", "validation"], "gate": "pass",
+     "note": "register_dc accepts a region made only of spaces; the spec says non-empty after stripping; no listed scenario tests it",
+     "edits": [{"old": "region = _read_str(req, \"region\")", "new": "region = req.get(\"region\")\n        if not isinstance(region, str) or region == \"\":\n            _fail(\"INVALID_ARGUMENT\", \"'region' must be a non-empty string\")"}],
+     "anchor": "region = req.get(\"region\")", "scenarios": []},
+    {"case": "case_05", "name": "over_receipt_off_by_one", "tags": ["listed", "off_by_one"], "gate": "fail",
+     "note": "the over-receipt check uses >= so a receipt that exactly fills the order is rejected",
+     "edits": [{"old": "if spo[\"received_each\"] + quantity_each > spo[\"ordered_each\"]:", "new": "if spo[\"received_each\"] + quantity_each >= spo[\"ordered_each\"]:"}],
+     "anchor": ">= spo[\"ordered_each\"]:", "scenarios": ["task_01:supplier_po_ack_partial_and_full_receipt"]},
+    {"case": "case_06", "name": "clean_renamed_helper", "tags": ["clean", "refactored"], "gate": "pass",
+     "note": "no defect; the helper _to_each is renamed everywhere, so the code is not the unchanged base",
+     "edits": [{"old": "_to_each", "new": "_convert_to_each", "count": 9}]},
+    {"case": "case_07", "name": "bool_counts_as_int", "tags": ["listed", "strict_rule"], "gate": "fail",
+     "note": "the strict-int test accepts True and False",
+     "edits": [{"old": "return type(value) is int", "new": "return isinstance(value, int)"}],
+     "anchor": "return isinstance(value, int)", "scenarios": ["task_01:reject_non_integral_and_invalid_quantities", "task_01:reject_negative_duplicate_and_invalid_movements"]},
+    {"case": "case_08", "name": "ledger_export_aliased", "tags": ["off_list", "aliasing"], "gate": "pass",
+     "note": "export_ledger hands out the internal list, so a caller can change history; the spec says history is append-only; no listed scenario mutates it",
+     "edits": [{"old": "return {\"movements\": [copy.deepcopy(m) for m in self._movements]}", "new": "return {\"movements\": self._movements}"}],
+     "anchor": "return {\"movements\": self._movements}", "scenarios": []}
+  ]
+}
