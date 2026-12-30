@@ -101,7 +101,14 @@ pytest codebase-decay-b2b-retail-py-v1/tests -v
 
 ## Older folders (agenttrial 0.x)
 
-The folders without the `-v1` suffix (`karvian-facts`, `codebase-decay-b2b-retail-py`, `codebase-decay-b2b-retail-py-compact`) are the same three suites in the format of agenttrial 0.7, kept so published 0.x results can still be reproduced. Use them with `pip install "agenttrial<1"`; version 1 does not read them. For anything new, use the `-v1` folders.
+The folders without the `-v1` suffix (`karvian-facts`, `codebase-decay-b2b-retail-py`, `codebase-decay-b2b-retail-py-compact`) are the same three suites in the format of agenttrial 0.x, kept so published 0.x results can still be reproduced.
+
+| Folders | Use agenttrial | Install |
+| --- | --- | --- |
+| `karvian-facts`, `codebase-decay-b2b-retail-py`, `codebase-decay-b2b-retail-py-compact` | 0.7.x (the last 0.x release) | `pip install "agenttrial>=0.7,<1"` |
+| the `-v1` folders | 1.0 or later | `pip install agenttrial` |
+
+Version 1 does not read the older folders, and 0.7.x does not read the `-v1` folders. The published runs of the older folders are in [`agenttrial-runs`](https://github.com/hamednourhani/agenttrial-runs), each with the version that made it. For anything new, use the `-v1` folders.
 
 ## Related repositories
 
