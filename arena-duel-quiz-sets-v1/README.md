@@ -1,6 +1,6 @@
 # arena-duel-quiz-sets-v1
 
-A **quiz duel of sets** for the `arena-duel` blueprint, a match of 5 minutes of model time. It has the same fifteen templates and the same rules of points as [`arena-duel-quiz-v1`](../arena-duel-quiz-v1/), with one difference: a question has **five options, and two to four of them are right**. The other model must choose **all** the right options and no other. A missing option or an extra option makes the answer wrong, and there is nothing for a partly right answer.
+A **quiz duel of sets** for the `arena-duel` blueprint, a match of 10 minutes of model time. It has the same fifteen templates and the same rules of points as [`arena-duel-quiz-v1`](../arena-duel-quiz-v1/), with one difference: a question has **five options, and two to four of them are right**. The other model must choose **all** the right options and no other. A missing option or an extra option makes the answer wrong, and there is nothing for a partly right answer.
 
 Why: in the single-answer duels, strong models answered every question right, so the matches ended in a draw. A set is much harder to answer by luck (1 chance in 25, against 1 in 5), and a model has to judge each option on its own.
 
@@ -21,7 +21,7 @@ Then B asks its own question and A answers it. The next round, they swap who sta
 
 | Setting | Value | Meaning |
 | --- | --- | --- |
-| `time_limit_seconds` | 300 | 5 minutes of model time, the rounds are not capped; the match ends after the round that uses up the time |
+| `time_limit_seconds` | 600 | 10 minutes of model time, the rounds are not capped; the match ends after the round that uses up the time |
 | `answer_mode` | `many` | a key and an answer are sets of option letters |
 | `correct` | `{"min": 2, "max": 4}` | a question must have two to four right options out of five |
 | `shuffle_options` | `true` | the answerer sees the options in a fixed random order; without it the models put the true options first (in 26 of 28 keys of the first two games the letter A was right) and an answerer could guess by position |
