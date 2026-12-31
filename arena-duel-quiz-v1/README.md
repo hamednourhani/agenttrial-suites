@@ -4,6 +4,29 @@ Twelve templates for a **quiz duel** between two models, for the `arena-duel` bl
 
 Why: the fixed bench suites in this repository (puzzles, trap questions, prompt injection) could not tell two models apart: `deepseek-flash` answered every case it was given right. The idea here is that the questions get harder because the models try to beat each other, and every model is also scored on how well it answers the other's questions. Whether that works is what a run shows; it is not proven yet.
 
+## How a match works
+
+```text
+ THIS SUITE gives                 THE ARM gives
+ templates, rules, time           seat 1, seat 2, judge (the models)
+          \                        /
+           v                      v
+  +------------- LOOP, one round at a time ---------------+
+  | 1 ask_first      seat A writes a question + SECRET key |
+  | 2 answer_second  seat B picks one letter (no key)       |
+  | 3 ask_second     seat B writes a question + SECRET key |
+  | 4 answer_first   seat A picks one letter (no key)       |
+  | 5 referee        no model: letters vs keys, gives points|
+  |   time left?  yes -> next round, A and B swap roles    |
+  +--------------------------|-----------------------------+
+                             | no: time is used up
+                             v
+   audit  a judge model checks the keys of questions that won points
+   final  no model: adds up points, cheats and the winner
+```
+
+The keys are in a folder the answering stages cannot read. The blueprint README has the same picture with a round worked out in numbers.
+
 ## The templates
 
 A template is a short text that tells a model what kind of question to write, how to make it hard, and how to keep it fair. The templates are a seed list: round N uses template N, and after the last one the list starts again, with the earlier questions on the template shown so a model goes deeper and does not repeat. Both models get the same template in a round.
