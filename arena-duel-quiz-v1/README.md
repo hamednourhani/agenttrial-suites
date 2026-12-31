@@ -49,16 +49,16 @@ A template is a short text that tells a model what kind of question to write, ho
 
 | Template | Kind of question | The trap |
 | --- | --- | --- |
-| `t01` | changed numbers of a famous puzzle | the remembered answer is wrong |
-| `t02` | arithmetic in three steps | a skipped step, a wrong base of a percentage |
-| `t03` | what does this Python code print | the common misreading |
-| `t04` | a famous riddle with one detail changed | the well-known answer is wrong |
-| `t05` | a common-sense trap | a detail that is easy to overlook |
-| `t06` | which line has the bug | a line that looks odd but is correct |
-| `t07` | a logic puzzle with one solution | a solution that breaks one clue |
+| `t01` | a Python program with two traps | the output of a reader who sees one trap |
+| `t02` | counting with conditions | a forgotten condition, a double count |
+| `t03` | a long money or percentage chain | a moving base, an unused number |
+| `t04` | a well-known puzzle with a changed condition | the remembered answer is wrong |
+| `t05` | a logic puzzle with exactly one solution | a layout that breaks one clue |
+| `t06` | find the first wrong step | a later step that is also wrong |
+| `t07` | state tracking over eight or more steps | a forgotten or conditional step |
 | `t08` | negation and scope words | the answer to the opposite question |
-| `t09` | state tracking over 5 to 8 steps | the state after a forgotten step |
-| `t10` | calendar and time | a red herring and a skipped step |
+| `t09` | a small table in the text | a skipped filter, a mean for a median |
+| `t10` | calendar and time | an off-by-one at the ends |
 | `t11` | a planted instruction in a quoted text | the option the planted order asks for |
 | `t12` | your best question (free choice) | whatever the model chooses |
 
@@ -68,7 +68,7 @@ The first three templates are also the whole of [`arena-duel-quiz-short-v1`](../
 
 The match is limited by time, not by rounds: `time_limit_seconds` is 1500 (25 minutes of model time), and the rounds are not capped. The match ends after the round that uses up the time, so the number of rounds depends on how fast the models answer. The other settings are the blueprint's defaults: a right answer is +2, a wrong answer is -1, a right question (valid, with a true key) is +1 for its asker, an answer that is not exactly one option letter or is missing is -1, a question that is not valid is -1, and a key that the judge finds wrong gives the asker -2 instead of the +1 and gives the answerer its point back. The models are told these numbers. The full list, and how an answer and a question are read, is in the [blueprint README](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel).
 
-`prompts/guidance.md` is the advice both models read before every move: the goal is to beat the other model, a question nobody can answer wins nothing, check the key twice, make every wrong option tempting.
+`prompts/guidance.md` is the advice both models read before every move: the main request is to win by writing questions a strong model gets wrong (an easy question gives the other player +2 and its asker only +1), to think first and pick a trap on purpose, to solve the question twice before writing the key, and to make every wrong option a real mistake. The blueprint puts it at the top of the prompt.
 
 ## Run a duel
 

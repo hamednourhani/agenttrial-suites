@@ -1,6 +1,6 @@
 # arena-duel-quiz-short-v1
 
-A short version of [`arena-duel-quiz-v1`](../arena-duel-quiz-v1/) for a first, cheap run of the `arena-duel` blueprint: the same rules, the first three templates (changed numbers of a famous puzzle, arithmetic in three steps, what does this Python code print), and a time limit of 180 seconds of model time (3 minutes) with no cap on the rounds, so the number of rounds depends on how fast the models answer.
+A short version of [`arena-duel-quiz-v1`](../arena-duel-quiz-v1/) for a first, cheap run of the `arena-duel` blueprint: the same rules, the first three templates (a Python program with two traps, counting with conditions, a long money or percentage chain), and a time limit of 180 seconds of model time (3 minutes) with no cap on the rounds, so the number of rounds depends on how fast the models answer.
 
 The match works as in the [full suite](../arena-duel-quiz-v1/#how-a-match-works): a loop of rounds (both models ask and answer, a referee scores), the keys hidden from the answering stage, a judge that checks the keys at the end.
 
