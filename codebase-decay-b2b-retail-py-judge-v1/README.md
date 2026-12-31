@@ -23,3 +23,9 @@ Install [agenttrial](https://github.com/hamednourhani/agenttrial/blob/main/docs/
 - `files/settings/system.json` tells the smoke check and the gate which package and entry point to load.
 - `INVARIANT_HOOK` in `files/settings/system.json` names an extra check (`hooks.py:check_ledger_invariants`). It works with the Python blueprint only.
 - `agenttrial validate` checks the folder lists only, not the scenario files; the conformance tests in `tests/` run the reference solution against the hidden checks. Run them from this folder: `pytest codebase-decay-b2b-retail-py-compact-v1/tests -v`.
+
+## Blueprint and example run
+
+- **Blueprint:** [`python-dev-judge-gate`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/longitudinal/python-dev-judge-gate) (release 0.5.0). Its README explains the judge stage and the metrics it adds.
+- **Example run:** [`exp11-judge-gate-py`](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp11-judge-gate-py): a 5-task smoke test (`task_01` to `task_05` of 23) with `deepseek-flash` as coder and judge. The gate passed all five tasks, the judge flagged nothing and was cut at the output limit on the fifth task. It shows that the blueprint and this suite run together; it says nothing yet about whether the judge catches bugs.
+
