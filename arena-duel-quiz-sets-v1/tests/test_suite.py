@@ -1,6 +1,6 @@
 """Conformance of the sets suite: it validates against its blueprint, its templates and its guidance
 are those of `arena-duel-quiz-v1` (the guidance with the paragraph about sets added), and the settings ask
-for sets of two to four right options out of five.
+for sets of two to four right options out of five, shown to the answerer in a shuffled order.
 
 Needs a checkout of `agenttrial-blueprints` next to this repository (or set `AGENTTRIAL_BLUEPRINTS`
 to its folder) and the agenttrial environment.
@@ -47,7 +47,7 @@ def test_the_guidance_is_the_one_of_the_full_suite_plus_the_paragraph_about_sets
 
 def test_the_settings_ask_for_sets_of_two_to_four_right_options_and_a_time_limit_only() -> None:
     settings = json.loads((ROOT / "settings" / "game.json").read_text(encoding="utf-8"))
-    assert settings == {"time_limit_seconds": 600, "answer_mode": "many", "correct": {"min": 2, "max": 4}}
+    assert settings == {"time_limit_seconds": 600, "answer_mode": "many", "correct": {"min": 2, "max": 4}, "shuffle_options": True}
 
 
 def test_ascii_only() -> None:

@@ -7,6 +7,7 @@ Why hard questions are the only way to win:
 
 What to do before you write:
 
+- Ask your hardest question: the kind that you yourself struggled to solve, where your first method failed or you had to start again. Do not ask the easy kind that you solved at once. Struggling is not enough, though: keep working until you have solved it, and write the key only when two different ways give the same answer.
 - Think first, as long as you need. Pick a trap on purpose: the place where a fast reader does not look, such as a condition that changes halfway, a base that moves, a loop that changes the list it walks over, or two rules that interact.
 - Use four or more steps, not two. Let the most tempting method give a clean, believable number.
 - Make every wrong option the result of a real, plausible mistake, and put at least two of them close to the right value.

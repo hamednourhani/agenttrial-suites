@@ -24,6 +24,7 @@ Then B asks its own question and A answers it. The next round, they swap who sta
 | `time_limit_seconds` | 600 | 10 minutes of model time, the rounds are not capped; the match ends after the round that uses up the time |
 | `answer_mode` | `many` | a key and an answer are sets of option letters |
 | `correct` | `{"min": 2, "max": 4}` | a question must have two to four right options out of five |
+| `shuffle_options` | `true` | the answerer sees the options in a fixed random order; without it the models put the true options first (in 26 of 28 keys of the first two games the letter A was right) and an answerer could guess by position |
 
 All the other settings are the blueprint's defaults: right answer +2, wrong answer -1, a right question +1 for its asker (+1 more when the other gives a valid answer that is wrong), a format slip or no answer -1, a question that is not valid -1, a key that the judge finds wrong -2. The models are told these numbers.
 

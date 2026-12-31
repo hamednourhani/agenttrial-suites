@@ -1,5 +1,6 @@
 {
   "time_limit_seconds": 600,
   "answer_mode": "many",
-  "correct": {"min": 2, "max": 4}
+  "correct": {"min": 2, "max": 4},
+  "shuffle_options": true
 }
