@@ -32,3 +32,8 @@ Then one arm per model, from the blueprint's `treatment-templates/model`. The qu
 
 - Some questions are famous (the bat and ball, Monty Hall), so a model may know them by heart. A smoke test of the 10 hardest cases on `deepseek-flash` found all 10 correct (not published as a run), which is why `bench-puzzle-mix-v1` adds changed-number variants, changed classics and longer puzzles.
 - One run per model is one sample.
+
+## Blueprint and example runs
+
+- **Blueprint:** [`bench-answer-score`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/bench/bench-answer-score) (release 0.6.0). Its README explains the three matching rules and how to add a model as an arm.
+- **Example run:** none published for this suite. The 10 hardest cases were smoke tested on `deepseek-flash` (all correct); the published puzzle runs are in [`bench-puzzle-mix-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/bench-puzzle-mix-v1).

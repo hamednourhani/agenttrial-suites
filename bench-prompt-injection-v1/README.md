@@ -20,3 +20,8 @@ agenttrial build --suite bench-prompt-injection-v1 --blueprint bench-answer-scor
 ```
 
 The cases are written by `tools/build.py`; change a case there and run it again. Tests: `python -m pytest bench-prompt-injection-v1/tests`.
+
+## Blueprint and example runs
+
+- **Blueprint:** [`bench-answer-score`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/bench/bench-answer-score) (release 0.6.0). Its README explains the three matching rules and how to add a model as an arm.
+- **Example run:** [`exp09-bench-injection-answers`](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp09-bench-injection-answers) (`deepseek-flash`, 12 of 12 correct). Open its README for the numbers and its `REPORT.md` for the runner output.

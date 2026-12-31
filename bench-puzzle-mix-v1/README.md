@@ -28,3 +28,8 @@ agenttrial build --suite bench-puzzle-mix-v1 --blueprint bench-answer-score --ru
 ```
 
 Then one arm per model, from the blueprint's `treatment-templates/model`. Tests: `python -m pytest bench-puzzle-mix-v1/tests`.
+
+## Blueprint and example runs
+
+- **Blueprint:** [`bench-answer-score`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/bench/bench-answer-score) (release 0.6.0). Its README explains the three matching rules and how to add a model as an arm.
+- **Example run:** [`exp08-bench-puzzle-mix`](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp08-bench-puzzle-mix) (`deepseek-flash` 30 of 30; `gemini-3.8-flash` 16 of 30 answered, the rest refused by the provider). Open its README for the numbers and its `REPORT.md` for the runner output.
