@@ -1,0 +1,1 @@
+A fair coin lands heads 9 times in a row. What is the chance, in percent, that the next flip is heads? Answer with a number only.

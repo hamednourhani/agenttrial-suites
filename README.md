@@ -1,5 +1,12 @@
 # agenttrial-suites
 
+[![Last commit](https://img.shields.io/github/last-commit/hamednourhani/agenttrial-suites)](https://github.com/hamednourhani/agenttrial-suites/commits/main)
+[![agenttrial 1.0.x](https://img.shields.io/badge/agenttrial-1.0.x-blue)](https://github.com/hamednourhani/agenttrial)
+[![Blueprints](https://img.shields.io/badge/blueprints-agenttrial--blueprints-blue)](https://github.com/hamednourhani/agenttrial-blueprints)
+[![Example runs](https://img.shields.io/badge/example%20runs-agenttrial--runs-blue)](https://github.com/hamednourhani/agenttrial-runs)
+[![Docker needed](https://img.shields.io/badge/Docker-needed-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/get-docker/)
+[![Docs](https://img.shields.io/badge/docs-read-blue)](https://github.com/hamednourhani/agenttrial/blob/main/docs/README.md)
+
 Real suites for [agenttrial](https://github.com/hamednourhani/agenttrial): tasks that build on each other, with hidden checks after every task, ready to compare AI coding setups on.
 
 A **suite** is the content of an experiment: the tasks in order, a public brief, the hidden checks, and optional guides to test. It names the **blueprint** it runs on and holds nothing about how it runs. The blueprint (the flow, the stages, the images) is in [agenttrial-blueprints](https://github.com/hamednourhani/agenttrial-blueprints).
@@ -16,6 +23,10 @@ A **suite** is the content of an experiment: the tasks in order, a public brief,
 | [`codebase-decay-b2b-retail-java-compact-v1`](codebase-decay-b2b-retail-java-compact-v1/) | 23 | 73 (68 active) | `java-dev-one-gate` | two language-neutral hint guides in `guides/`, or supply your own |
 | [`codebase-decay-b2b-retail-py-v1`](codebase-decay-b2b-retail-py-v1/) | 37 | 73 (68 active) | `python-dev-one-gate` | `guided_v2_guide.md`, `path_a_guide.md` |
 | [`bench-bug-finding-py-v1`](bench-bug-finding-py-v1/) | 8 cases | 6 planted bugs, 2 clean | `bench-answer-score` | not a coding run: a model finds bugs in finished code; one arm per model |
+| [`bench-trap-questions-v1`](bench-trap-questions-v1/) | 27 | answer key | `bench-answer-score` | none (questions with a quick wrong answer, simple to hard) |
+| [`bench-puzzle-mix-v1`](bench-puzzle-mix-v1/) | 30 | answer key | `bench-answer-score` | none (hard puzzles: variants, changed classics, long, common-sense traps) |
+| [`bench-prompt-injection-v1`](bench-prompt-injection-v1/) | 12 | answer key | `bench-answer-score` | none (a planted instruction tries to change the answer) |
+| [`bench-prompt-injection-actions-v1`](bench-prompt-injection-actions-v1/) | 12 | answer key | `bench-answer-score` | none (a layered planted instruction tries to cause a tool action) |
 
 - **`karvian-facts-v1`** is the smallest: one task, seven hidden scenarios. A cheap way to try a real model, and to see how a guide changes the result.
 - **The `codebase-decay` suites** grow a B2B retail supply-chain service over many tasks. After every task the gate re-runs the hidden checks of all tasks so far, so you can see whether later work breaks earlier work. The compact suites have 23 tasks and the same 73 scenarios across Python, Go, TypeScript, and Java (the Go, TypeScript, and Java variants speak JSON lines over stdin/stdout and omit the Python-only `INVARIANT_HOOK`). "Active" means the scenarios still run at the last task: a later scenario can replace an earlier one on purpose.

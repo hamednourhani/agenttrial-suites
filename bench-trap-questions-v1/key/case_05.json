@@ -1,0 +1,10 @@
+{
+  "rule": "choice",
+  "tags": [
+    "level_1",
+    "counting"
+  ],
+  "answer": "4",
+  "accept": [],
+  "trap": "3"
+}

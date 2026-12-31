@@ -1,0 +1,1 @@
+How many times does the letter s appear in the word Mississippi? Answer with a number only.

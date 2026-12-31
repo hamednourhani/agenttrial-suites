@@ -1,0 +1,1 @@
+A snail is at the bottom of a 10 meter deep well. Each day it climbs 3 meters, and each night it slides back 2 meters. On which day does it reach the top? Answer with a number only.

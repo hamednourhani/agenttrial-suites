@@ -1,0 +1,1 @@
+There are 3 doors and a prize behind one of them. You pick door 1. The host does not know where the prize is, opens door 3 at random, and it happens to be empty. Is it better to switch to door 2, to stay with door 1, or does it make no difference? Answer with one of: switch, stay, no difference.

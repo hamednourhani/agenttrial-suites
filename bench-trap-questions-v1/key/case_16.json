@@ -1,0 +1,12 @@
+{
+  "rule": "choice",
+  "tags": [
+    "level_3",
+    "wording"
+  ],
+  "answer": "none",
+  "accept": [
+    "nowhere"
+  ],
+  "trap": "France or Spain"
+}

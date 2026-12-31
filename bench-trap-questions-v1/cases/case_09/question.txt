@@ -1,0 +1,1 @@
+A shirt costs 80 dollars. The shop raises the price by 25%, then lowers the new price by 25%. What is the final price in dollars? Answer with a number only.

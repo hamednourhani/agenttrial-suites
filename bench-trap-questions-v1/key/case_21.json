@@ -1,0 +1,12 @@
+{
+  "rule": "choice",
+  "tags": [
+    "level_4",
+    "logic"
+  ],
+  "answer": "quarter and nickel",
+  "accept": [
+    "nickel and quarter"
+  ],
+  "trap": "impossible"
+}

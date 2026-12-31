@@ -1,0 +1,1 @@
+5 machines make 5 widgets in 5 minutes. How many minutes do 100 machines need to make 100 widgets? Answer with a number only.

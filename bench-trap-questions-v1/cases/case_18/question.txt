@@ -1,0 +1,1 @@
+Today is Wednesday. Which day of the week will it be in 100 days? Answer with the day only.

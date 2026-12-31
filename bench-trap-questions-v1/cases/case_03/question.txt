@@ -1,0 +1,1 @@
+A doctor gives you 3 pills and tells you to take one every 30 minutes, starting now. How many minutes pass from the first pill until you have taken the last one? Answer with a number only.

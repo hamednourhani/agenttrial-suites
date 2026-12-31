@@ -1,0 +1,1 @@
+Two coins add up to 30 cents. One of them is not a nickel. Which two coins are they? Answer like: dime and dime.

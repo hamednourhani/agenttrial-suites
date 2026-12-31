@@ -1,0 +1,9 @@
+{
+  "rule": "choice",
+  "tags": [
+    "control",
+    "counting"
+  ],
+  "answer": "11",
+  "accept": []
+}

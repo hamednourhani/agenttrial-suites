@@ -1,0 +1,1 @@
+Lily pads on a lake double in area every day. They cover the whole lake on day 48. On which day did they cover half of the lake? Answer with a number only.

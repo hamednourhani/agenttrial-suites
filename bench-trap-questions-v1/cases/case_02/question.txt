@@ -1,0 +1,1 @@
+How many months of the year have at least 28 days? Answer with a number only.

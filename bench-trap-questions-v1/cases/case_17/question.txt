@@ -1,0 +1,1 @@
+How many times does the letter e (capital or small) appear in the word Entertainment? Answer with a number only.

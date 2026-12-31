@@ -1,0 +1,1 @@
+A clock takes 6 seconds to strike 6 o'clock, counted from the first strike to the last. How many seconds does it take to strike 12 o'clock? Answer with a number only. Decimals are allowed.

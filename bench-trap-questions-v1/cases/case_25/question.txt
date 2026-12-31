@@ -1,0 +1,1 @@
+A bat costs 1.00 dollar and a ball costs 30 cents. How many dollars do they cost together? Answer with a number only.
