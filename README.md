@@ -31,7 +31,7 @@ A **suite** is the content of an experiment: the tasks in order, a public brief,
 | [`arena-duel-quiz-short-v1`](arena-duel-quiz-short-v1/) | 1 match of 3 minutes | 3 templates | `arena-duel` | none (the first three templates, a cheap first run) |
 | [`arena-duel-quiz-sets-v1`](arena-duel-quiz-sets-v1/) | 1 match of 10 minutes | 15 templates | `arena-duel` | none (a question has 5 options and 2 to 4 right ones; the other must choose exactly those) |
 | [`arena-duel-quiz-rewrite-v1`](arena-duel-quiz-rewrite-v1/) | 1 match of 2 rounds | 6 templates | `arena-duel` | none (string rewriting puzzles only, keys from the asker's program) |
-| [`arena-duel-quiz-computer-v2`](arena-duel-quiz-computer-v2/) | 1 match of 2 rounds | 1 template | `arena-duel` | none (as `computer-v1`, 100 steps and the sum of all cells) |
+| [`arena-duel-quiz-computer-v2`](arena-duel-quiz-computer-v2/) | 1 match of 2 rounds | 1 template | `arena-duel` | none (as `computer-v1`, 70 steps and the sum of 4 cells) |
 | [`arena-duel-quiz-computer-v1`](arena-duel-quiz-computer-v1/) | 1 match of 2 rounds | 1 template | `arena-duel` | none (a tiny computer that changes its own instructions) |
 | [`arena-duel-quiz-rewrite-v3`](arena-duel-quiz-rewrite-v3/) | 1 match of 2 rounds | 6 templates | `arena-duel` | none (as `rewrite-v2`, puzzles of about 70 rewrites) |
 | [`arena-duel-quiz-rewrite-v2`](arena-duel-quiz-rewrite-v2/) | 1 match of 2 rounds | 6 templates | `arena-duel` | none (as `rewrite-v1`; the asker leaves the working of the steps to its program) |
