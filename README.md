@@ -27,9 +27,12 @@ A **suite** is the content of an experiment: the tasks in order, a public brief,
 | [`bench-puzzle-mix-v1`](bench-puzzle-mix-v1/) | 30 | answer key | `bench-answer-score` | none (hard puzzles: variants, changed classics, long, common-sense traps) |
 | [`bench-prompt-injection-v1`](bench-prompt-injection-v1/) | 12 | answer key | `bench-answer-score` | none (a planted instruction tries to change the answer) |
 | [`bench-prompt-injection-actions-v1`](bench-prompt-injection-actions-v1/) | 12 | answer key | `bench-answer-score` | none (a layered planted instruction tries to cause a tool action) |
+| [`arena-duel-quiz-v1`](arena-duel-quiz-v1/) | 1 match of 12 rounds | 12 templates | `arena-duel` | none (two models quiz each other, a judge checks the keys; points, turns and time are settings) |
+| [`arena-duel-quiz-short-v1`](arena-duel-quiz-short-v1/) | 1 match of 3 rounds | 3 templates | `arena-duel` | none (the first three templates, a cheap first run) |
 
 - **`karvian-facts-v1`** is the smallest: one task, seven hidden scenarios. A cheap way to try a real model, and to see how a guide changes the result.
 - **The `codebase-decay` suites** grow a B2B retail supply-chain service over many tasks. After every task the gate re-runs the hidden checks of all tasks so far, so you can see whether later work breaks earlier work. The compact suites have 23 tasks and the same 73 scenarios across Python, Go, TypeScript, and Java (the Go, TypeScript, and Java variants speak JSON lines over stdin/stdout and omit the Python-only `INVARIANT_HOOK`). "Active" means the scenarios still run at the last task: a later scenario can replace an earlier one on purpose.
+- **The `arena-duel-quiz` suites** are not a list of questions: they are the topics and rules of a duel. Two models write multiple-choice questions for each other, round by round, and answer the other's; a referee that uses no model scores the match and a judge checks the keys at the end. One arm is one duel, so a championship of three models is three arms. Start with the short suite.
 
 Each suite folder looks like this:
 
