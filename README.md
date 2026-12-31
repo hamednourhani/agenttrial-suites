@@ -31,6 +31,7 @@ A **suite** is the content of an experiment: the tasks in order, a public brief,
 | [`arena-duel-quiz-short-v1`](arena-duel-quiz-short-v1/) | 1 match of 3 minutes | 3 templates | `arena-duel` | none (the first three templates, a cheap first run) |
 | [`arena-duel-quiz-sets-v1`](arena-duel-quiz-sets-v1/) | 1 match of 10 minutes | 15 templates | `arena-duel` | none (a question has 5 options and 2 to 4 right ones; the other must choose exactly those) |
 | [`arena-duel-quiz-rewrite-v1`](arena-duel-quiz-rewrite-v1/) | 1 match of 2 rounds | 6 templates | `arena-duel` | none (string rewriting puzzles only, keys from the asker's program) |
+| [`arena-duel-quiz-rewrite-v2`](arena-duel-quiz-rewrite-v2/) | 1 match of 2 rounds | 6 templates | `arena-duel` | none (as `rewrite-v1`; the asker leaves the working of the steps to its program) |
 | [`arena-duel-quiz-program-v1`](arena-duel-quiz-program-v1/) | 1 match of 5 minutes | 6 templates | `arena-duel` | none (a program the asker writes prints the key; the other model and a copy of the asker solve it) |
 
 - **`karvian-facts-v1`** is the smallest: one task, seven hidden scenarios. A cheap way to try a real model, and to see how a guide changes the result.
