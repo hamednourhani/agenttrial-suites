@@ -3,7 +3,7 @@ version: v2
 name: arena-duel-quiz-v1
 spec:
   blueprint: arena-duel
-  description: Twelve templates for a quiz duel between two models, a match of 25 minutes of model time with no cap on the rounds, with a judge that checks the keys
+  description: Fifteen templates for a quiz duel between two models, a match of 25 minutes of model time with no cap on the rounds, with a judge that checks the keys
   tasks:
   - id: match_01
     file: tasks/match_01.md

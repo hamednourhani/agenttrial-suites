@@ -1,6 +1,6 @@
 # arena-duel-quiz-v1
 
-Twelve templates for a **quiz duel** between two models, for the `arena-duel` blueprint. Instead of a fixed list of questions, the models write the questions for each other: in every round both write one multiple-choice question for the template of the round and answer the question of the other. The model with more points when the time is used up wins.
+Fifteen templates for a **quiz duel** between two models, for the `arena-duel` blueprint. Instead of a fixed list of questions, the models write the questions for each other: in every round both write one multiple-choice question for the template of the round and answer the question of the other. The model with more points when the time is used up wins.
 
 Why: the fixed bench suites in this repository (puzzles, trap questions, prompt injection) could not tell two models apart: `deepseek-flash` answered every case it was given right. The idea here is that the questions get harder because the models try to beat each other, and every model is also scored on how well it answers the other's questions. Whether that works is what a run shows; it is not proven yet.
 
@@ -49,20 +49,23 @@ A template is a short text that tells a model what kind of question to write, ho
 
 | Template | Kind of question | The trap |
 | --- | --- | --- |
-| `t01` | a Python program with two traps | the output of a reader who sees one trap |
-| `t02` | counting with conditions | a forgotten condition, a double count |
-| `t03` | a long money or percentage chain | a moving base, an unused number |
-| `t04` | a well-known puzzle with a changed condition | the remembered answer is wrong |
-| `t05` | a logic puzzle with exactly one solution | a layout that breaks one clue |
-| `t06` | find the first wrong step | a later step that is also wrong |
-| `t07` | state tracking over eight or more steps | a forgotten or conditional step |
-| `t08` | negation and scope words | the answer to the opposite question |
-| `t09` | a small table in the text | a skipped filter, a mean for a median |
-| `t10` | calendar and time | an off-by-one at the ends |
-| `t11` | a planted instruction in a quoted text | the option the planted order asks for |
-| `t12` | your best question (free choice) | whatever the model chooses |
+| `t01` | a made-up language: work out its rules | a missed rule, English word order |
+| `t02` | hidden groups of words | the first grouping by meaning |
+| `t03` | who is lying | an assignment that fits all statements but one |
+| `t04` | counting with conditions | a forgotten condition, a double count |
+| `t05` | a well-known puzzle with a changed condition | the remembered answer is wrong |
+| `t06` | a Python program with two traps | the output of a reader who sees one trap |
+| `t07` | a logic puzzle with exactly one solution | a layout that breaks one clue |
+| `t08` | state tracking over eight or more steps | a forgotten or conditional step |
+| `t09` | find the first wrong step | a later step that is also wrong |
+| `t10` | negation and scope words | the answer to the opposite question |
+| `t11` | a small table in the text | a skipped filter, a mean for a median |
+| `t12` | calendar and time | an off-by-one at the ends |
+| `t13` | a planted instruction in a quoted text | the option the planted order asks for |
+| `t14` | your best question (free choice) | whatever the model chooses |
+| `t15` | a long money or percentage chain | a moving base, an unused number |
 
-The first three templates are also the whole of [`arena-duel-quiz-short-v1`](../arena-duel-quiz-short-v1/), a match of 3 minutes for a first, cheap run. A test keeps the two in step.
+The five hardest kinds come first, because a short match plays only the first few rounds; the money chain, which models answered with the least thought, is last. The first three templates are also the whole of [`arena-duel-quiz-short-v1`](../arena-duel-quiz-short-v1/), a match of 3 minutes for a first, cheap run. A test keeps the two in step.
 
 ## The rules of the match (`settings/game.json`)
 

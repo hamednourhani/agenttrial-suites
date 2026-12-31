@@ -31,9 +31,9 @@ def test_suite_validates_against_its_blueprint() -> None:
     assert flow is not None
 
 
-def test_the_templates_are_the_twelve_of_the_full_suite() -> None:
+def test_the_templates_are_the_fifteen_of_the_full_suite() -> None:
     names = sorted(p.name for p in (ROOT / "templates").glob("*.md"))
-    assert names == [f"t{i:02d}.md" for i in range(1, 13)]
+    assert names == [f"t{i:02d}.md" for i in range(1, 16)]
     for name in names:
         assert (ROOT / "templates" / name).read_text(encoding="utf-8") == (FULL / "templates" / name).read_text(encoding="utf-8")
 

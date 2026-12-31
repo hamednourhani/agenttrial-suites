@@ -1,6 +1,6 @@
 # arena-duel-quiz-sets-v1
 
-A **quiz duel of sets** for the `arena-duel` blueprint, a match of 5 minutes of model time. It has the same twelve templates and the same rules of points as [`arena-duel-quiz-v1`](../arena-duel-quiz-v1/), with one difference: a question has **five options, and two to four of them are right**. The other model must choose **all** the right options and no other. A missing option or an extra option makes the answer wrong, and there is nothing for a partly right answer.
+A **quiz duel of sets** for the `arena-duel` blueprint, a match of 5 minutes of model time. It has the same fifteen templates and the same rules of points as [`arena-duel-quiz-v1`](../arena-duel-quiz-v1/), with one difference: a question has **five options, and two to four of them are right**. The other model must choose **all** the right options and no other. A missing option or an extra option makes the answer wrong, and there is nothing for a partly right answer.
 
 Why: in the single-answer duels, strong models answered every question right, so the matches ended in a draw. A set is much harder to answer by luck (1 chance in 25, against 1 in 5), and a model has to judge each option on its own.
 
@@ -28,7 +28,7 @@ Then B asks its own question and A answers it. The next round, they swap who sta
 
 All the other settings are the blueprint's defaults: right answer +2, wrong answer -1, a right question +1 for its asker (+1 more when the other gives a valid answer that is wrong), a format slip or no answer -1, a question that is not valid -1, a key that the judge finds wrong -2. The models are told these numbers.
 
-`prompts/guidance.md` is the main request both models read first: win by writing questions that a strong model gets wrong, think first, solve the question twice before writing the key, and make each option clearly true or false. It is the guidance of `arena-duel-quiz-v1` with a paragraph about sets added. The twelve templates are copies of those of `arena-duel-quiz-v1`, and a test keeps them equal.
+`prompts/guidance.md` is the main request both models read first: win by writing questions that a strong model gets wrong, think first, solve the question twice before writing the key, and make each option clearly true or false. It is the guidance of `arena-duel-quiz-v1` with a paragraph about sets added. The fifteen templates are copies of those of `arena-duel-quiz-v1`, and a test keeps them equal.
 
 ## Run a duel
 

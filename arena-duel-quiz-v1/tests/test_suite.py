@@ -36,7 +36,7 @@ def test_suite_validates_against_its_blueprint() -> None:
 
 def test_the_templates_are_numbered_without_gaps_and_each_has_a_title_and_a_fairness_line() -> None:
     names = sorted(p.name for p in (ROOT / "templates").glob("*.md"))
-    assert names == [f"t{i:02d}.md" for i in range(1, len(names) + 1)] and len(names) == 12
+    assert names == [f"t{i:02d}.md" for i in range(1, len(names) + 1)] and len(names) == 15
     for number, name in enumerate(names, 1):
         text = (ROOT / "templates" / name).read_text(encoding="utf-8")
         assert text.startswith(f"# Template {number}: "), name
@@ -62,7 +62,7 @@ def test_the_short_suite_is_the_first_three_templates_and_the_same_guidance_and_
 
 def test_the_readme_lists_every_template() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert re.findall(r"^\| `t(\d\d)` \|", readme, re.M) == [f"{i:02d}" for i in range(1, 13)]
+    assert re.findall(r"^\| `t(\d\d)` \|", readme, re.M) == [f"{i:02d}" for i in range(1, 16)]
 
 
 def test_ascii_only() -> None:
