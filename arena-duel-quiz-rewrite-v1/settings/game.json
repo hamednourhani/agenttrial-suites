@@ -1,0 +1,5 @@
+{
+  "time_limit_seconds": 7200,
+  "max_turns": 6,
+  "answer_mode": "program"
+}
