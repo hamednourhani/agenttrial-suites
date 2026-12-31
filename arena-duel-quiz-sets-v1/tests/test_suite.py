@@ -47,7 +47,7 @@ def test_the_guidance_is_the_one_of_the_full_suite_plus_the_paragraph_about_sets
 
 def test_the_settings_ask_for_sets_of_two_to_four_right_options_and_a_time_limit_only() -> None:
     settings = json.loads((ROOT / "settings" / "game.json").read_text(encoding="utf-8"))
-    assert settings == {"time_limit_seconds": 600, "answer_mode": "many", "correct": {"min": 2, "max": 4}, "shuffle_options": True}
+    assert settings == {"time_limit_seconds": 300, "answer_mode": "many", "correct": {"min": 2, "max": 4}, "shuffle_options": True}
 
 
 def test_ascii_only() -> None:

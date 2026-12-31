@@ -3,7 +3,7 @@ version: v2
 name: arena-duel-quiz-sets-v1
 spec:
   blueprint: arena-duel
-  description: Twelve templates for a quiz duel of sets, where a question has five options and two to four of them are right and the other model must choose exactly those, a match of 10 minutes of model time with a judge that checks the keys
+  description: Twelve templates for a quiz duel of sets, where a question has five options and two to four of them are right and the other model must choose exactly those, a match of 5 minutes of model time with a judge that checks the keys
   tasks:
   - id: match_01
     file: tasks/match_01.md
