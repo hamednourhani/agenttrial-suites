@@ -1,0 +1,30 @@
+kind: Suite
+version: v2
+name: bench-bug-finding-py-v1
+spec:
+  blueprint: bench-answer-score
+  description: Find planted bugs in a finished Python package (B2B retail, tasks 1 to 3); six cases with one planted bug and two clean
+  tasks:
+  - id: case_01
+    file: tasks/case_01.md
+  - id: case_02
+    file: tasks/case_02.md
+  - id: case_03
+    file: tasks/case_03.md
+  - id: case_04
+    file: tasks/case_04.md
+  - id: case_05
+    file: tasks/case_05.md
+  - id: case_06
+    file: tasks/case_06.md
+  - id: case_07
+    file: tasks/case_07.md
+  - id: case_08
+    file: tasks/case_08.md
+  files:
+  - from: prompts
+    to: prompts
+  - from: cases
+    to: cases
+  - from: key
+    to: key

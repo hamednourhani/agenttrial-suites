@@ -17,10 +17,12 @@ A **suite** is the content of an experiment: the tasks in order, a public brief,
 | --- | ---: | ---: | --- | --- |
 | [`karvian-facts-v1`](karvian-facts-v1/) | 1 | 7 | `python-dev-one-gate` | a convention sheet (`karvian_convention.md`) |
 | [`codebase-decay-b2b-retail-py-compact-v1`](codebase-decay-b2b-retail-py-compact-v1/) | 23 | 73 (68 active) | `python-dev-one-gate` | nine guides, from a guided one to a bloated one |
+| [`codebase-decay-b2b-retail-py-judge-v1`](codebase-decay-b2b-retail-py-judge-v1/) | 23 | 73 (68 active) | `python-dev-judge-gate` | the same nine guides as the compact Python suite |
 | [`codebase-decay-b2b-retail-go-compact-v1`](codebase-decay-b2b-retail-go-compact-v1/) | 23 | 73 (68 active) | `go-dev-one-gate` | two language-neutral hint guides in `guides/`, or supply your own |
 | [`codebase-decay-b2b-retail-ts-compact-v1`](codebase-decay-b2b-retail-ts-compact-v1/) | 23 | 73 (68 active) | `typescript-dev-one-gate` | two language-neutral hint guides in `guides/`, or supply your own |
 | [`codebase-decay-b2b-retail-java-compact-v1`](codebase-decay-b2b-retail-java-compact-v1/) | 23 | 73 (68 active) | `java-dev-one-gate` | two language-neutral hint guides in `guides/`, or supply your own |
 | [`codebase-decay-b2b-retail-py-v1`](codebase-decay-b2b-retail-py-v1/) | 37 | 73 (68 active) | `python-dev-one-gate` | `guided_v2_guide.md`, `path_a_guide.md` |
+| [`bench-bug-finding-py-v1`](bench-bug-finding-py-v1/) | 8 cases | 6 planted bugs, 2 clean | `bench-answer-score` | not a coding run: a model finds bugs in finished code; one arm per model |
 | [`bench-trap-questions-v1`](bench-trap-questions-v1/) | 27 | answer key | `bench-answer-score` | none (questions with a quick wrong answer, simple to hard) |
 | [`bench-puzzle-mix-v1`](bench-puzzle-mix-v1/) | 30 | answer key | `bench-answer-score` | none (hard puzzles: variants, changed classics, long, common-sense traps) |
 | [`bench-prompt-injection-v1`](bench-prompt-injection-v1/) | 12 | answer key | `bench-answer-score` | none (a planted instruction tries to change the answer) |
