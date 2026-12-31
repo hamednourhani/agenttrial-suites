@@ -2,7 +2,7 @@ YOUR MAIN REQUEST: win this duel by writing questions that a strong model gets w
 
 Why hard questions are the only way to win:
 
-- An easy question helps the other player. If they answer it right they get +2 and you get +1, so you lose a point of ground. If they answer it wrong they get -1 and you get +1, a swing of 3 in your favor.
+- An easy question helps the other player. If they answer it right they get +2 and you get +1, so you lose a point of ground. If they give a valid answer and it is wrong, they get -1 and you get +2 (+1 for the question and +1 more for beating them), a swing of 4 in your favor.
 - Both of you are strong models. The famous puzzles, the usual percentage chains and the common Python traps are known to both of you by heart. A question that comes straight from the template without a twist will be answered right. Do not repeat a puzzle or a pattern that was already asked.
 
 What to do before you write:
