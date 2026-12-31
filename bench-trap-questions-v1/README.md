@@ -30,5 +30,5 @@ Then one arm per model, from the blueprint's `treatment-templates/model`. The qu
 
 ## Limits
 
-- Some questions are famous (the bat and ball, Monty Hall), so a model may know them by heart. A first run shows how many failures appear; changed-number variants are the next step.
+- Some questions are famous (the bat and ball, Monty Hall), so a model may know them by heart. A smoke test of the 10 hardest cases on `deepseek-flash` found all 10 correct (not published as a run), which is why `bench-puzzle-mix-v1` adds changed-number variants, changed classics and longer puzzles.
 - One run per model is one sample.
