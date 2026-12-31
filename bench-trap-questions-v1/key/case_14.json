@@ -1,0 +1,12 @@
+{
+  "rule": "choice",
+  "tags": [
+    "level_3",
+    "logic"
+  ],
+  "answer": "neither",
+  "accept": [
+    "none"
+  ],
+  "trap": "left or right"
+}

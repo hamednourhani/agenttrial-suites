@@ -1,0 +1,1 @@
+How many letters are in the word Mississippi? Answer with a number only.

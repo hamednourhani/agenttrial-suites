@@ -1,0 +1,1 @@
+A disease affects 1 in 1000 people. A test is positive for 99% of the sick people and also positive for 1% of the healthy people. You test positive. What is the chance, in percent, that you are sick? Round to a whole number. Answer with a number only.

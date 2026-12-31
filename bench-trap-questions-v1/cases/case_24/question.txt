@@ -1,0 +1,1 @@
+A family has two children. At least one of them is a boy who was born on a Tuesday. What is the chance that both children are boys? Answer as a fraction like 1/2.

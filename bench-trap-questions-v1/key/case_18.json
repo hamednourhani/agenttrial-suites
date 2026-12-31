@@ -1,0 +1,10 @@
+{
+  "rule": "choice",
+  "tags": [
+    "level_3",
+    "calendar"
+  ],
+  "answer": "Friday",
+  "accept": [],
+  "trap": "Thursday"
+}

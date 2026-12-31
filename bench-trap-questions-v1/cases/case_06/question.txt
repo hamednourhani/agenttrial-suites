@@ -1,0 +1,1 @@
+You are in a race and you overtake the runner who is in 2nd place. What place are you in now? Answer with a number only.

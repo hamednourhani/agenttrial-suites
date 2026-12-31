@@ -1,0 +1,13 @@
+{
+  "rule": "choice",
+  "tags": [
+    "level_4",
+    "probability"
+  ],
+  "answer": "50",
+  "accept": [
+    "50%",
+    "50.0"
+  ],
+  "trap": "less than 50 (tails is due)"
+}

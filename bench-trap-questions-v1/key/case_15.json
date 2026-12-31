@@ -1,0 +1,10 @@
+{
+  "rule": "choice",
+  "tags": [
+    "level_3",
+    "wording"
+  ],
+  "answer": "Mary",
+  "accept": [],
+  "trap": "Nunu"
+}
