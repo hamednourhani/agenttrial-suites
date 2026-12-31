@@ -10,6 +10,7 @@ A **suite** is the content of an experiment: the tasks in order, a public brief,
 | --- | ---: | ---: | --- | --- |
 | [`karvian-facts-v1`](karvian-facts-v1/) | 1 | 7 | `python-dev-one-gate` | a convention sheet (`karvian_convention.md`) |
 | [`codebase-decay-b2b-retail-py-compact-v1`](codebase-decay-b2b-retail-py-compact-v1/) | 23 | 73 (68 active) | `python-dev-one-gate` | nine guides, from a guided one to a bloated one |
+| [`codebase-decay-b2b-retail-py-judge-v1`](codebase-decay-b2b-retail-py-judge-v1/) | 23 | 73 (68 active) | `python-dev-judge-gate` | the same nine guides as the compact Python suite |
 | [`codebase-decay-b2b-retail-go-compact-v1`](codebase-decay-b2b-retail-go-compact-v1/) | 23 | 73 (68 active) | `go-dev-one-gate` | two language-neutral hint guides in `guides/`, or supply your own |
 | [`codebase-decay-b2b-retail-ts-compact-v1`](codebase-decay-b2b-retail-ts-compact-v1/) | 23 | 73 (68 active) | `typescript-dev-one-gate` | two language-neutral hint guides in `guides/`, or supply your own |
 | [`codebase-decay-b2b-retail-java-compact-v1`](codebase-decay-b2b-retail-java-compact-v1/) | 23 | 73 (68 active) | `java-dev-one-gate` | two language-neutral hint guides in `guides/`, or supply your own |
