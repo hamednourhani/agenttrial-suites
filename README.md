@@ -1,5 +1,12 @@
 # agenttrial-suites
 
+[![Last commit](https://img.shields.io/github/last-commit/hamednourhani/agenttrial-suites)](https://github.com/hamednourhani/agenttrial-suites/commits/main)
+[![agenttrial 1.0.x](https://img.shields.io/badge/agenttrial-1.0.x-blue)](https://github.com/hamednourhani/agenttrial)
+[![Blueprints](https://img.shields.io/badge/blueprints-agenttrial--blueprints-blue)](https://github.com/hamednourhani/agenttrial-blueprints)
+[![Example runs](https://img.shields.io/badge/example%20runs-agenttrial--runs-blue)](https://github.com/hamednourhani/agenttrial-runs)
+[![Docker needed](https://img.shields.io/badge/Docker-needed-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/get-docker/)
+[![Docs](https://img.shields.io/badge/docs-read-blue)](https://github.com/hamednourhani/agenttrial/blob/main/docs/README.md)
+
 Real suites for [agenttrial](https://github.com/hamednourhani/agenttrial): tasks that build on each other, with hidden checks after every task, ready to compare AI coding setups on.
 
 A **suite** is the content of an experiment: the tasks in order, a public brief, the hidden checks, and optional guides to test. It names the **blueprint** it runs on and holds nothing about how it runs. The blueprint (the flow, the stages, the images) is in [agenttrial-blueprints](https://github.com/hamednourhani/agenttrial-blueprints).
