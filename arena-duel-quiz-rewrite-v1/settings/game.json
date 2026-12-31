@@ -1,5 +1,6 @@
 {
   "time_limit_seconds": 7200,
-  "max_turns": 6,
-  "answer_mode": "program"
+  "max_turns": 2,
+  "answer_mode": "program",
+  "points": {"too_easy": -1}
 }

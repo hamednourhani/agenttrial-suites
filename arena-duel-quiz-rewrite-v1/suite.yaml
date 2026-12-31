@@ -3,7 +3,7 @@ version: v2
 name: arena-duel-quiz-rewrite-v1
 spec:
   blueprint: arena-duel
-  description: Six string rewriting puzzles for a quiz duel of programs, a match of exactly 6 rounds, so that every template is played
+  description: Six string rewriting puzzles for a quiz duel of programs, a short match of 2 rounds that also costs the asker a point for a puzzle that is too easy
   tasks:
   - id: match_01
     file: tasks/match_01.md

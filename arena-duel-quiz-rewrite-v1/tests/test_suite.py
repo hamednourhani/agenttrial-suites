@@ -36,9 +36,9 @@ def test_the_templates_are_numbered_and_say_how_to_be_fair() -> None:
         assert text.startswith(f"# Template {number}: ") and "Keep it fair:" in text, name
 
 
-def test_the_settings_ask_for_program_mode_and_six_rounds() -> None:
+def test_the_settings_ask_for_program_mode_and_two_rounds() -> None:
     settings = json.loads((ROOT / "settings" / "game.json").read_text(encoding="utf-8"))
-    assert settings == {"time_limit_seconds": 7200, "max_turns": 6, "answer_mode": "program"}
+    assert settings == {"time_limit_seconds": 7200, "max_turns": 2, "answer_mode": "program", "points": {"too_easy": -1}}
 
 
 def test_ascii_only() -> None:
