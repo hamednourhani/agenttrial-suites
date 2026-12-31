@@ -21,7 +21,7 @@ SHORT = ROOT.parent / "arena-duel-quiz-short-v1"
 _CATALOG = Path(os.environ.get("AGENTTRIAL_BLUEPRINTS", ROOT.parents[1] / "agenttrial-blueprints"))
 BLUEPRINT = _CATALOG / "blueprints" / "arena" / "arena-duel"
 SETTING_NAMES = {"points", "max_turns", "time_limit_seconds", "options", "max_question_chars", "max_option_chars",
-                 "first_asker_swaps", "history_questions", "audit", "infra_error_counts_as_no_answer"}
+                 "first_asker_swaps", "history_questions", "audit", "infra_error_counts_as_no_answer", "stop_after_dead_rounds"}
 
 
 def test_the_suite_name_is_its_folder_name() -> None:
@@ -46,8 +46,8 @@ def test_the_templates_are_numbered_without_gaps_and_each_has_a_title_and_a_fair
 def test_the_settings_only_hold_names_the_blueprint_knows_and_fit_the_loop() -> None:
     settings = json.loads((ROOT / "settings" / "game.json").read_text(encoding="utf-8"))
     assert set(settings) <= SETTING_NAMES
-    assert settings["max_turns"] <= 60  # the loop of the blueprint allows 60 tries
-    assert settings["max_turns"] == len(list((ROOT / "templates").glob("*.md")))  # every template is used once
+    assert "max_turns" not in settings  # the time ends the match, the rounds are not capped
+    assert settings["time_limit_seconds"] == 1500
 
 
 def test_the_short_suite_is_the_first_three_templates_and_the_same_guidance_and_task() -> None:
@@ -57,7 +57,7 @@ def test_the_short_suite_is_the_first_three_templates_and_the_same_guidance_and_
     for path in ("prompts/guidance.md", "tasks/match_01.md"):
         assert (SHORT / path).read_text(encoding="utf-8") == (ROOT / path).read_text(encoding="utf-8")
     short = json.loads((SHORT / "settings" / "game.json").read_text(encoding="utf-8"))
-    assert short["max_turns"] == 3 and set(short) <= SETTING_NAMES
+    assert "max_turns" not in short and short["time_limit_seconds"] == 180 and set(short) <= SETTING_NAMES
 
 
 def test_the_readme_lists_every_template() -> None:

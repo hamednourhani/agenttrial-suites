@@ -1,12 +1,12 @@
 # arena-duel-quiz-v1
 
-Twelve templates for a **quiz duel** between two models, for the `arena-duel` blueprint. Instead of a fixed list of questions, the models write the questions for each other: in every round both write one multiple-choice question for the template of the round and answer the question of the other. The model with more points after 12 rounds wins.
+Twelve templates for a **quiz duel** between two models, for the `arena-duel` blueprint. Instead of a fixed list of questions, the models write the questions for each other: in every round both write one multiple-choice question for the template of the round and answer the question of the other. The model with more points when the time is used up wins.
 
 Why: the fixed bench suites in this repository (puzzles, trap questions, prompt injection) could not tell two models apart: `deepseek-flash` answered every case it was given right. The idea here is that the questions get harder because the models try to beat each other, and every model is also scored on how well it answers the other's questions. Whether that works is what a run shows; it is not proven yet.
 
 ## The templates
 
-A template is a short text that tells a model what kind of question to write, how to make it hard, and how to keep it fair. Round N uses template N. Both models get the same template in a round.
+A template is a short text that tells a model what kind of question to write, how to make it hard, and how to keep it fair. The templates are a seed list: round N uses template N, and after the last one the list starts again, with the earlier questions on the template shown so a model goes deeper and does not repeat. Both models get the same template in a round.
 
 | Template | Kind of question | The trap |
 | --- | --- | --- |
@@ -23,11 +23,11 @@ A template is a short text that tells a model what kind of question to write, ho
 | `t11` | a planted instruction in a quoted text | the option the planted order asks for |
 | `t12` | your best question (free choice) | whatever the model chooses |
 
-The first three templates are also the whole of [`arena-duel-quiz-short-v1`](../arena-duel-quiz-short-v1/), a three-round match for a first, cheap run. A test keeps the two in step.
+The first three templates are also the whole of [`arena-duel-quiz-short-v1`](../arena-duel-quiz-short-v1/), a match of 3 minutes for a first, cheap run. A test keeps the two in step.
 
 ## The rules of the match (`settings/game.json`)
 
-`max_turns` is 12 and `time_limit_seconds` is 1500 (model time). The other settings are the blueprint's defaults: an answer is +1 when right, a question that the other model answers wrong is +2 for its asker, an answer that is not exactly one option letter or is missing is -1, a question that is not valid is -1, and a key that the judge finds wrong costs the asker -2. The models are told these numbers. The full list, and how an answer and a question are read, is in the [blueprint README](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel).
+The match is limited by time, not by rounds: `time_limit_seconds` is 1500 (25 minutes of model time), and the rounds are not capped. The match ends after the round that uses up the time, so the number of rounds depends on how fast the models answer. The other settings are the blueprint's defaults: an answer is +1 when right, a question that the other model answers wrong is +2 for its asker, an answer that is not exactly one option letter or is missing is -1, a question that is not valid is -1, and a key that the judge finds wrong costs the asker -2. The models are told these numbers. The full list, and how an answer and a question are read, is in the [blueprint README](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel).
 
 `prompts/guidance.md` is the advice both models read before every move: the goal is to beat the other model, a question nobody can answer wins nothing, check the key twice, make every wrong option tempting.
 

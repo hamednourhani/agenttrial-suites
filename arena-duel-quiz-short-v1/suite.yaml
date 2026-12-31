@@ -3,7 +3,7 @@ version: v2
 name: arena-duel-quiz-short-v1
 spec:
   blueprint: arena-duel
-  description: The first three templates of arena-duel-quiz-v1 and a match of three rounds, a cheap first run to prove the setup
+  description: The first three templates of arena-duel-quiz-v1 and a match of 3 minutes of model time with no cap on the rounds, a cheap first run to prove the setup
   tasks:
   - id: match_01
     file: tasks/match_01.md

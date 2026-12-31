@@ -27,6 +27,7 @@ def test_suite_validates_against_its_blueprint() -> None:
     assert flow is not None
 
 
-def test_a_match_of_three_rounds_has_three_templates() -> None:
+def test_the_short_match_is_three_minutes_with_three_templates_and_no_cap_on_the_rounds() -> None:
     settings = json.loads((ROOT / "settings" / "game.json").read_text(encoding="utf-8"))
-    assert settings["max_turns"] == len(list((ROOT / "templates").glob("*.md"))) == 3
+    assert settings == {"time_limit_seconds": 180}
+    assert len(list((ROOT / "templates").glob("*.md"))) == 3
