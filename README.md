@@ -15,6 +15,7 @@ A **suite** is the content of an experiment: the tasks in order, a public brief,
 | [`codebase-decay-b2b-retail-ts-compact-v1`](codebase-decay-b2b-retail-ts-compact-v1/) | 23 | 73 (68 active) | `typescript-dev-one-gate` | two language-neutral hint guides in `guides/`, or supply your own |
 | [`codebase-decay-b2b-retail-java-compact-v1`](codebase-decay-b2b-retail-java-compact-v1/) | 23 | 73 (68 active) | `java-dev-one-gate` | two language-neutral hint guides in `guides/`, or supply your own |
 | [`codebase-decay-b2b-retail-py-v1`](codebase-decay-b2b-retail-py-v1/) | 37 | 73 (68 active) | `python-dev-one-gate` | `guided_v2_guide.md`, `path_a_guide.md` |
+| [`bench-bug-finding-py-v1`](bench-bug-finding-py-v1/) | 8 cases | 6 planted bugs, 2 clean | `bench-answer-score` | not a coding run: a model finds bugs in finished code; one arm per model |
 
 - **`karvian-facts-v1`** is the smallest: one task, seven hidden scenarios. A cheap way to try a real model, and to see how a guide changes the result.
 - **The `codebase-decay` suites** grow a B2B retail supply-chain service over many tasks. After every task the gate re-runs the hidden checks of all tasks so far, so you can see whether later work breaks earlier work. The compact suites have 23 tasks and the same 73 scenarios across Python, Go, TypeScript, and Java (the Go, TypeScript, and Java variants speak JSON lines over stdin/stdout and omit the Python-only `INVARIANT_HOOK`). "Active" means the scenarios still run at the last task: a later scenario can replace an earlier one on purpose.

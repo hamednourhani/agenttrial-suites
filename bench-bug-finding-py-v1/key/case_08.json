@@ -1,0 +1,15 @@
+{
+  "rule": "location",
+  "tags": [
+    "off_list",
+    "aliasing"
+  ],
+  "targets": [
+    {
+      "id": "ledger_export_aliased",
+      "file": "b2b_retail/system.py",
+      "line": 409,
+      "within": 3
+    }
+  ]
+}
