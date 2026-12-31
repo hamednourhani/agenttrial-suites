@@ -9,6 +9,6 @@ A **quiz duel of program puzzles** for the `arena-duel` blueprint (`answer_mode:
 | right | right | 0 (too easy) |
 | not right | not right | asker -1 (too hard) |
 
-Six templates: a machine with state, rewriting a string, a game played out, counting with conditions, an invented calculation, your best puzzle. Build and run it like [`arena-duel-quiz-v1`](../arena-duel-quiz-v1/#run-a-duel).
+Six templates, the ones that separated models first: rewriting a string, counting with conditions, an invented calculation, your best puzzle, a machine with state, a game played out. Build and run it like [`arena-duel-quiz-v1`](../arena-duel-quiz-v1/#run-a-duel).
 
 One match is one sample. Who wins depends on the templates, the first asker and the judge.
