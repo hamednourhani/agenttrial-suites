@@ -1,0 +1,16 @@
+kind: Suite
+version: v2
+name: arena-duel-quiz-cards-v1
+spec:
+  blueprint: arena-duel
+  description: A quiz duel of program puzzles about a deck of cards moved between piles, a match of 2 rounds
+  tasks:
+  - id: match_01
+    file: tasks/match_01.md
+  files:
+  - from: prompts
+    to: prompts
+  - from: templates
+    to: templates
+  - from: settings
+    to: settings
