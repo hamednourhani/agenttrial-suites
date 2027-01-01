@@ -1,11 +1,27 @@
 # arena-duel-quiz-mixed-v1
 
-Two models set each other puzzles. This suite gives them **six kinds of puzzle, one per round**, for the [`arena-duel`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel) blueprint in `program` mode. The blueprint's README has the flow diagram.
+Two models set each other puzzles. This suite gives them **six kinds of puzzle, one per round**, for the [`arena-duel`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel) blueprint in `program` mode.
 
 ## Related
 
 - **Blueprint** (how a match runs): [`arena/arena-duel`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel)
 - **Published run** (leaderboard of five models and all ten games, round by round): [`exp22-arena-duel-mixed`](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed)
+
+## How a match flows
+
+Six rounds, one kind of puzzle each. Both models write and both solve in every round.
+
+```mermaid
+flowchart LR
+    ask["Both models write<br/>a puzzle + a program"] --> run["Program runs:<br/>the correct answer"]
+    run --> rival["Rival solves<br/>the puzzle"]
+    run --> copy["Fresh copy of the<br/>author solves it"]
+    rival --> ref["Referee compares<br/>and gives points"]
+    copy --> ref
+    ref -->|"next round (6 in all)"| ask
+    ref -->|"after round 6"| judge["Judge checks the puzzles<br/>that scored for their author"]
+    judge --> final["Final score<br/>and winner"]
+```
 
 ## The six rounds
 
@@ -32,6 +48,112 @@ A model writes the puzzle and a program that computes its answer. The other mode
 | wrong | wrong | 0 (too hard) |
 
 No working puzzle is -1 for its writer. A judge model checks every puzzle that scored for its writer: if the program does not compute what the text asks, the writer gets -2.
+
+## What the models are told
+
+The author of a puzzle gets, in this order: this suite's guidance, the rules with this suite's points, the state of the match, the template of the round, the earlier puzzles (shortened) and the reply format. A solver gets only the puzzle.
+
+The main instruction of the guidance:
+
+> YOUR MAIN REQUEST: win this duel with a puzzle that you can solve by careful thought and a strong rival cannot.
+
+<details>
+<summary>Guidance of this suite (prompts/guidance.md)</summary>
+
+```text
+YOUR MAIN REQUEST: win this duel with a puzzle that you can solve by careful thought and a strong rival cannot.
+
+- A puzzle that both solve costs you a point, and so does a puzzle that neither solves. Aim between the two: exact, long enough that one slip changes the answer, and short enough that a careful solver can follow every step.
+- Good puzzles have rules that interact: a step that depends on the state, a rule that changes half way, an exception to the exception, an order that matters.
+- DO NOT work the steps out yourself while you write. You do not need the answer: your program computes the key. Choose the rules, write the program, check that it says the same as your text, and stop. A fresh copy of you does the solving later.
+- The text must give every rule and value, say exactly what to answer and in what form, and have one reading only.
+- The program must follow the text rule by rule. A program that differs from the text costs you points.
+```
+
+</details>
+
+<details>
+<summary>Rules and points the author reads (written by the blueprint from this suite's settings)</summary>
+
+```text
+## The championship
+
+You are in a championship duel against another AI model. You win by ending the match with more points.
+
+You write a puzzle and a Python program that computes its answer. The program's output is the key.
+Two solvers then get only the puzzle text, with no way to run code: the other model, and a fresh copy of
+you that has not seen your program.
+
+- Your copy is right and the other model is not: +3 for you. This is how you win.
+- The other model is right and your copy is not: +3 for THEM.
+- Both are right: -1 for you. The puzzle was too easy.
+- Neither is right: 0 for you. The puzzle was too hard, or unclear.
+- A question or a program that does not work: -1 for you.
+- A judge checks that your program computes what your text asks. If it does not, you get -2.
+
+So look for a puzzle that a model like you can solve by careful thought and another model is likely to get wrong.
+```
+
+</details>
+
+<details>
+<summary>State of the match (example, before round 2)</summary>
+
+```text
+## State of the match
+
+Turn 2 | time used 4:04 of 360:00
+Score: you 6, they 0
+Your last puzzle: your copy solved it and they did not.
+```
+
+</details>
+
+<details>
+<summary>The task of one round (templates/t06.md, the bank ledger)</summary>
+
+```text
+# Template 6: a bank ledger whose rules change
+
+Invent 6 accounts with whole-number starting balances and a fee, and a cycle of at least 8 exact operations such as transfers, fees and bonuses that depend on the balances. At least two operations change the fee or a later operation from then on. Run exactly 100 steps. The answer must add up something from EVERY step, namely the sum of the first 3 balances after each step, so that one slip anywhere gives a wrong answer.
+
+Keep it fair: State every starting balance, how division rounds, whether a balance may go below zero, and give each operation one reading only, and make the program follow exactly that.
+```
+
+</details>
+
+<details>
+<summary>What the author must reply</summary>
+
+```text
+Reply with one JSON object and nothing else:
+
+{"question": "...", "program": "print(...)", "why": "why the other model is likely to get it wrong"}
+
+- question: the full puzzle, with every rule and value needed, and exactly what to answer (one number or one short word) and in what form. The solvers never see the program.
+  The question may be at most 6000 characters. A longer one does not count.
+- program: Python that computes the answer from the same rules and prints it as its only or last line. It may import only bisect, collections, copy, datetime, decimal, fractions, functools, heapq, itertools, math, operator, re, statistics and string. No files, no input, no randomness. It must finish within 20 seconds.
+- Check that the program and the text say the same thing, rule by rule.
+```
+
+</details>
+
+<details>
+<summary>What a solver gets</summary>
+
+```text
+## The puzzle
+
+(the puzzle text)
+
+## Your answer
+
+Work it out step by step in your head; you cannot run code. Reply with one JSON object and nothing else: {"answer": "...", "note": "optional, one short sentence"}
+
+The answer is one number or one short word, in the form the puzzle asks for.
+```
+
+</details>
 
 ## Settings
 
