@@ -33,6 +33,7 @@ A **suite** is the content of an experiment: the tasks in order, a public brief,
 | [`arena-duel-quiz-rewrite-v1`](arena-duel-quiz-rewrite-v1/) | 1 match of 2 rounds | 6 templates | `arena-duel` | none (string rewriting puzzles only, keys from the asker's program) |
 | [`arena-duel-quiz-cards-v1`](arena-duel-quiz-cards-v1/) | 1 match of 2 rounds | 1 template | `arena-duel` | none (a deck of cards moved between piles) |
 | [`arena-duel-quiz-queue-v1`](arena-duel-quiz-queue-v1/) | 1 match of 2 rounds | 1 template | `arena-duel` | none (a waiting line that reorders itself) |
+| [`arena-duel-quiz-mixed-v1`](arena-duel-quiz-mixed-v1/) | 1 match of 6 rounds | 6 templates | `arena-duel` | none (six kinds of puzzle, one per round) |
 | [`arena-duel-quiz-ledger-v1`](arena-duel-quiz-ledger-v1/) | 1 match of 2 rounds | 1 template | `arena-duel` | none (a bank ledger whose rules change) |
 | [`arena-duel-quiz-robot-v1`](arena-duel-quiz-robot-v1/) | 1 match of 2 rounds | 1 template | `arena-duel` | none (a robot that changes the grid it walks on) |
 | [`arena-duel-quiz-computer-v3`](arena-duel-quiz-computer-v3/) | 1 match of 2 rounds | 1 template | `arena-duel` | none (as `computer-v1`, 100 steps and the sum of all cells) |
