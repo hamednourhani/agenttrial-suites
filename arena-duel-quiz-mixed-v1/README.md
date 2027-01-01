@@ -5,7 +5,7 @@ Two models set each other puzzles. This suite gives them **six kinds of puzzle, 
 ## Related
 
 - **Blueprint** (how a match runs): [`arena/arena-duel`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel)
-- **Published run** (leaderboard and both games, round by round): [`exp22-arena-duel-mixed`](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed)
+- **Published run** (leaderboard of five models and all ten games, round by round): [`exp22-arena-duel-mixed`](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed)
 
 ## The six rounds
 
